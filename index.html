@@ -357,7 +357,7 @@
         <li>예산 표에서 쓸 예산 행을 클릭 → <b>새 품의 만들기</b></li>
         <li><b>① 제목과 개요</b>: 왼쪽 양식 칸에서 담당자가 정한 제목 양식을 고르면 제목이 채워집니다. <b>복사</b>를 눌러 에듀파인 제목에 그대로 붙여 넣으세요. (제목을 그대로 써야 나중에 에듀파인 집행액이 자동으로 맞춰집니다)</li>
         <li>품의 개요: 문구(물품, 업추비 등)를 고르고 용도와 구매처를 넣으면 개요가 만들어집니다. 필요하면 바로 고친 뒤 <b>개요 복사</b>.</li>
-        <li><b>② 품목</b>: 내용, 수량, 예상단가는 필수이고 합계는 자동입니다. 내용을 쓰고 어느 칸에서든 Enter를 누르면 다음 행이 생깁니다. 엑셀에서 복사해 첫 칸에 붙여 넣어도 되고, <b>견적서 파일을 이 칸에 끌어다 놓으면</b>(여러 개 가능) 품목이 바로 들어옵니다. 지마켓, 아이스크림몰, 학교장터, 아람과학사, 이마트몰, YES24, 키드키즈몰 견적서와 에듀파인 품목내역 양식을 읽습니다. <b>✨ 너펑(AI)로 읽기</b> 버튼이 보이는 학교(관리자가 Gemini 키를 넣은 경우)는 쇼핑몰 장바구니 화면의 글을 복사해 붙여 넣거나 화면 캡처를 붙여 넣기(Ctrl+V)만 해도 품목을 읽어 줍니다. 읽은 결과는 확인 후 넣습니다.</li>
+        <li><b>② 품목</b>: 내용, 수량, 예상단가는 필수이고 합계는 자동입니다. 내용을 쓰고 어느 칸에서든 Enter를 누르면 다음 행이 생깁니다. 엑셀에서 복사해 첫 칸에 붙여 넣어도 되고, <b>견적서 파일을 이 칸에 끌어다 놓으면</b>(여러 개 가능) 품목이 바로 들어옵니다. 지마켓, 아이스크림몰, 학교장터, 아람과학사, 이마트몰, YES24, 키드키즈몰 견적서와 에듀파인 품목내역 양식을 읽습니다. 이 목록에 없는 견적서 파일을 넣으면 "읽을 수 없는 견적서" 창이 뜨는데, 거기서 <b>✨ 너펑(AI)로 읽기</b>를 누르면 파일 내용을 너펑(AI)가 대신 읽어 줍니다(Gemini 키를 넣은 학교). 읽은 결과는 넣기 전에 견적서와 맞춰 보세요. <b>✨ 너펑(AI)로 읽기</b> 버튼이 보이는 학교(관리자가 Gemini 키를 넣은 경우)는 쇼핑몰 장바구니 화면의 글을 복사해 붙여 넣거나 화면 캡처를 붙여 넣기(Ctrl+V)만 해도 품목을 읽어 줍니다. 읽은 결과는 확인 후 넣습니다.</li>
         <li><b>③ 저장하고 에듀파인에 옮기기</b>: 화면 아래에 항상 떠 있는 <b>저장</b>을 누른 뒤, <b>에듀파인 업로드 양식 받기</b> 버튼으로 xlsx를 내려받아 에듀파인 품의의 품목 업로드에 넣으면 물품이 한 번에 등록됩니다.</li>
         <li>에듀파인에 기안을 올렸으면 <b>기안 완료</b>에 체크하고 <b>저장</b>. 이때부터 사용액과 잔액에 반영됩니다.</li>
       </ol>
@@ -984,8 +984,9 @@
     <tr><td>이마트몰</td><td>견적서 화면을 PDF로 저장한 파일</td></tr>
     <tr><td>YES24</td><td>견적서 xlsx 또는 에듀파인 견적 양식 xlsx</td></tr>
     <tr><td>그 밖의 쇼핑몰</td><td>내용·규격·수량·예상단가 열이 있는 엑셀(에듀파인 품목내역 양식)</td></tr></tbody></table>
+  <div class="hint aiOnly" style="font-size:14px;color:var(--ink-2)">이 목록에 없는 견적서는 <b>너펑(AI)</b>가 대신 읽을 수 있습니다. 읽은 결과는 넣기 전에 견적서와 맞춰 보세요.</div>
   <div class="hint">다른 쇼핑몰 견적서가 자주 필요하면 관리자에게 파일을 전달해 주세요. 양식을 추가할 수 있습니다.</div>
-  <div class="actions"><button class="btn primary" onclick="$('qHelp').classList.remove('on');quoteNext()">확인</button></div>
+  <div class="actions"><button class="btn" onclick="$('qHelp').classList.remove('on');quoteNext()">닫기</button><button class="btn ai aiOnly" id="qHelpAiBtn" onclick="quoteToAi()">✨ 너펑(AI)로 읽기</button></div>
 </div></div>
 
 <!-- 공통 품의 만들기 모달 -->
@@ -3009,7 +3010,38 @@ async function quoteOne(f){
     }
     if(!parsed.items.length) throw new Error('품목을 찾지 못했습니다.');
     openQuote(parsed, f.name);
-  }catch(e){ $('qHelpMsg').textContent=`${f.name} — ${e.message}`; $('qHelp').classList.add('on'); }
+  }catch(e){ qFail=f; $('qHelpMsg').textContent=`${f.name} — ${e.message}`; $('qHelp').classList.add('on'); }
+}
+// 양식을 모르는 견적서 파일: 글자를 뽑아(글자가 없는 PDF는 쪽 그림으로) 너펑(AI)에게 넘긴다
+let qFail=null;
+async function quoteFileText(f){
+  const buf=await f.arrayBuffer(); const head=new Uint8Array(buf.slice(0,4)); const imgs=[]; let text='';
+  if(head[0]===0x25&&head[1]===0x50){
+    const T=await pdfItems(buf.slice(0)); const lines=[]; T.sort((a,b)=>a.y-b.y||a.x-b.x).forEach(t=>{ const L=lines[lines.length-1]; if(L&&Math.abs(L.y-t.y)<4) L.c.push(t); else lines.push({y:t.y,c:[t]}); });
+    text=lines.map(L=>L.c.sort((a,b)=>a.x-b.x).map(t=>t.s).join('\t')).join('\n');
+    if(text.replace(/\s/g,'').length<30){ text='';   // 스캔한 PDF: 앞 3쪽을 그림으로
+      const pdf=await pdfjsLib.getDocument({data:buf.slice(0)}).promise;
+      for(let p=1;p<=Math.min(3,pdf.numPages);p++){ const page=await pdf.getPage(p); const v0=page.getViewport({scale:1}); const vp=page.getViewport({scale:Math.min(2,1600/Math.max(v0.width,v0.height))});
+        const c=document.createElement('canvas'); c.width=Math.round(vp.width); c.height=Math.round(vp.height); const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height);
+        await page.render({canvasContext:ctx, viewport:vp}).promise; const u=c.toDataURL('image/jpeg',0.9); imgs.push({part:{inline_data:{mime_type:'image/jpeg',data:u.split(',')[1]}}, thumb:u, w:c.width, h:c.height}); } }
+  } else if((head[0]===0x50&&head[1]===0x4B)||(head[0]===0xD0&&head[1]===0xCF)){
+    text=xlsxSheets(buf).map(sh=>sh.A.filter(r=>r.some(v=>v)).map(r=>r.join('\t').replace(/\t+$/,'')).join('\n')).join('\n\n');
+  } else if(/^image\//.test(f.type||'')){ imgs.push(await aiImagePart(f));
+  } else { let t; try{ t=new TextDecoder('utf-8',{fatal:true}).decode(buf); }catch(e){ t=new TextDecoder('euc-kr').decode(buf); }
+    const tb=htmlTables(t); text = tb.length ? tb.map(x=>[...x.querySelectorAll('tr')].map(tr=>cellsOf(tr).join('\t')).filter(l=>l.trim()).join('\n')).join('\n\n') : t.replace(/<[^>]+>/g,' ').replace(/[ \t]+/g,' '); }
+  return {text:text.trim(), imgs};
+}
+async function quoteToAi(){
+  const f=qFail; if(!f) return; if(!aiEnabled()) return toast('관리자가 학교 설정에 Gemini API 키를 넣으면 쓸 수 있습니다', true);
+  const btn=$('qHelpAiBtn'); btn.disabled=true; btn.textContent='파일을 여는 중…';
+  try{
+    const r=await quoteFileText(f); if(!r.text && !r.imgs.length) throw new Error('파일에서 읽을 내용을 찾지 못했습니다.');
+    $('qHelp').classList.remove('on'); aiOpen('items'); AI.fromQuote=true;
+    $('aiText').value=r.text.slice(0,20000); AI.imgs=r.imgs; aiRenderImgs();
+    $('aimHint').textContent=`${f.name}의 내용을 옮겨 왔습니다${r.text.length>20000?' (너무 길어 앞부분만)':''}. 읽은 결과가 나오면 견적서와 맞춰 보고 넣으세요.`;
+    await aiRead();
+  }catch(e){ toast(`${f.name} — ${e.message}`, true); }
+  finally{ btn.disabled=false; btn.textContent='✨ 너펑(AI)로 읽기'; }
 }
 function htmlTables(text){ const doc=new DOMParser().parseFromString(text,'text/html'); return [...doc.querySelectorAll('table')]; }
 function cellsOf(tr){ return [...tr.querySelectorAll('th,td')].map(td=>td.textContent.replace(/\s+/g,' ').trim()); }
@@ -3814,13 +3846,13 @@ const AI_KINDS = {
 };
 function aiOpen(kind){
   if(!aiEnabled()) return toast('관리자가 학교 설정에 Gemini API 키를 넣으면 쓸 수 있습니다', true);
-  AI.kind = kind; AI.imgs = []; AI.rows = []; AI.shipping = 0;
+  AI.kind = kind; AI.imgs = []; AI.rows = []; AI.shipping = 0; AI.fromQuote = false;
   const K = AI_KINDS[kind];
   $('aimTitle').textContent = K.title; $('aimHint').textContent = K.hint; $('aiText').value = ''; $('aiText').placeholder = K.placeholder;
   $('aiResult').style.display = 'none'; $('aiMsg').textContent = ''; $('aiApply').textContent = K.apply; $('aiApply').disabled = true;
   aiRenderImgs(); $('aiModal').classList.add('on'); setTimeout(()=>$('aiText').focus(), 50);
 }
-function aiClose(){ $('aiModal').classList.remove('on'); }
+function aiClose(){ $('aiModal').classList.remove('on'); if(AI.fromQuote){ AI.fromQuote=false; quoteNext(); } }
 function aiRenderImgs(){
   $('aiImgs').innerHTML = AI.imgs.map((im,i)=>`<span class="aithumb"><img src="${im.thumb}" alt=""><button type="button" title="빼기" onclick="AI.imgs.splice(${i},1);aiRenderImgs()">✕</button></span>`).join('');
   $('aiImgs').style.display = AI.imgs.length ? 'flex' : 'none';
