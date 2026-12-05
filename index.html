@@ -18,7 +18,7 @@
     --ink:#1c2230; --ink-2:#4b5563; --ink-3:#8a94a6;
     --paper:#f5f6f8; --panel:#ffffff; --line:#d9dee7; --line-2:#eef1f5;
     --navy:#24427a; --navy-2:#1a3160; --navy-tint:#e9eef8;
-    --in:#f0f7ff; --in-line:#8fb4e3;
+    --in:#fffbe0; --in-line:#dccb7a;
     --warn:#b45309; --warn-tint:#fff4e5; --danger:#b91c1c;
     --r:6px;
   }
@@ -71,7 +71,7 @@
   label.f{display:block;font-size:13px;color:var(--ink-2);margin-bottom:4px}
   input[type=text],input[type=password],input[type=number],select,textarea{
     border:1px solid var(--in-line);border-radius:var(--r);padding:8px 10px;background:var(--in);min-width:0}
-  input[type=text]:hover,input[type=password]:hover,input[type=number]:hover,select:hover,textarea:hover{border-color:#5f8fd0}
+  input[type=text]:hover,input[type=password]:hover,input[type=number]:hover,select:hover,textarea:hover{border-color:#b89f2e}
   input:focus,select:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:0;border-color:var(--navy);background:#fff}
   input:disabled,select:disabled,textarea:disabled,input[readonly],textarea[readonly]{background:#f1f3f6;border-color:var(--line);color:var(--ink-3)}
   input::placeholder,textarea::placeholder{color:#8c9bb3}
@@ -90,7 +90,9 @@
   .todo li{display:flex;gap:8px;align-items:flex-start}
   .todo li>b{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--navy);color:var(--navy);font-size:12px;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
   textarea{width:100%;min-height:150px;resize:vertical;line-height:1.5}
-  input.title-in{border:2px solid var(--navy);padding:7px 10px}
+  input.title-in{border:2px solid #d9534f;padding:7px 10px;background:#ffecec}
+  input.title-in:hover{border-color:#c0392b}
+  input.title-in:focus{background:#fff6f6;border-color:#c0392b;outline-color:#c0392b}
   .btn{border:1px solid var(--line);background:#fff;border-radius:var(--r);padding:8px 14px;cursor:pointer}
   .btn:hover{background:var(--line-2)}
   .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -240,14 +242,14 @@
   .dropz.over{outline:2px dashed var(--navy);outline-offset:-2px;background:var(--navy-tint)}
   .dropz.over::after{content:attr(data-drop);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--navy);background:rgba(233,238,248,.85);border-radius:var(--r);pointer-events:none}
   .sect{margin-top:22px}
-  table.list tr.sel{background:#fff6d6}
+  table.list tr.sel{background:#dcebfb}
   table.list tr.pick{cursor:pointer}
   table.list tr.pick:hover{background:var(--line-2)}
   .warnCell{background:var(--warn-tint)}
   .plist{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .pchip{border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;cursor:pointer;background:#fff;font-size:14px;min-width:150px}
   .pchip:hover{border-color:var(--navy)}
-  .pchip.sel{border-color:#d9a400;background:#fff6d6}
+  .pchip.sel{border-color:#4a86cf;background:#dcebfb}
   .pchip .st{font-size:12px;color:var(--ink-3)}
   .pchip .st.done{color:var(--navy);font-weight:600}
   /* 학년 공통 품의 담기: 우리 반 예산과 구분되는 초록 계열 */
@@ -268,7 +270,7 @@
   .aithumb button{position:absolute;top:-6px;right:-6px;border:1px solid var(--line);background:#fff;border-radius:50%;width:22px;height:22px;font-size:11px;cursor:pointer;line-height:1}
   .panel.mode-class{border-color:#8fcfa8;box-shadow:inset 4px 0 0 #2f855a;background:#fbfefc}
   .tot-row td{font-weight:600;border-top:2px solid var(--line)}
-  .desc{white-space:pre-wrap;font-size:16px;font-weight:500;color:#1a3160;background:#fff6d6;border-left:4px solid #d9a400;padding:10px 14px;border-radius:0 var(--r) var(--r) 0;margin-top:8px;line-height:1.55}
+  .desc{white-space:pre-wrap;font-size:16px;font-weight:500;color:#1a3160;background:#eaf3fc;border-left:4px solid #4a86cf;padding:10px 14px;border-radius:0 var(--r) var(--r) 0;margin-top:8px;line-height:1.55}
   .desc::before{content:'예산 담당자 안내';display:block;font-size:12px;font-weight:700;color:#8a6a00;margin-bottom:3px;letter-spacing:.02em}
   .sect h3{margin-bottom:6px}
   .log td{padding:6px 8px}
@@ -287,7 +289,7 @@
   <span class="school" id="hdSchool" style="cursor:pointer" title="홈 화면으로" onclick="goHome()">교육활동 예산 관리</span>
   <span class="year" id="hdYear"></span>
   <span class="year" style="font-size:12px">made by 너펑이</span>
-  <span class="legend" title="하늘색 칸은 직접 쓰거나 고르는 곳입니다. 색이 없는 숫자와 글은 자동으로 계산되거나 보기만 하는 내용입니다."><i></i>하늘색 칸에 입력합니다</span>
+  <span class="legend" title="노란 칸은 직접 쓰거나 고르는 곳입니다. 연한 빨간 칸은 품의 제목입니다. 색이 없는 숫자와 글은 자동으로 계산되거나 보기만 하는 내용입니다."><i></i>노란 칸에 입력합니다</span>
   <span class="crumb" id="hdCrumb"></span>
 </div></div>
 
@@ -353,15 +355,15 @@
       <h4>2. 품의 만들기</h4>
       <ol>
         <li>예산 표에서 쓸 예산 행을 클릭 → <b>새 품의 만들기</b></li>
-        <li><b>① 살 물품 적기</b>: 내용, 수량, 예상단가는 필수이고 합계는 자동입니다. 내용을 쓰고 어느 칸에서든 Enter를 누르면 다음 행이 생깁니다. 엑셀에서 복사해 첫 칸에 붙여 넣어도 되고, <b>견적서 파일을 이 칸에 끌어다 놓으면</b>(여러 개 가능) 품목이 바로 들어옵니다. 지마켓, 아이스크림몰, 학교장터, 아람과학사, 이마트몰, YES24, 키드키즈몰 견적서와 에듀파인 품목내역 양식을 읽습니다. <b>✨ AI로 읽기</b> 버튼이 보이는 학교(관리자가 Gemini 키를 넣은 경우)는 쇼핑몰 장바구니 화면의 글을 복사해 붙여 넣거나 화면 캡처를 붙여 넣기(Ctrl+V)만 해도 품목을 읽어 줍니다. 읽은 결과는 확인 후 넣습니다.</li>
-        <li><b>② 제목과 개요 확인</b>: 왼쪽 양식 칸에서 담당자가 정한 제목 양식을 고르면 제목이 채워집니다. <b>복사</b>를 눌러 에듀파인 제목에 그대로 붙여 넣으세요. (제목을 그대로 써야 나중에 에듀파인 집행액이 자동으로 맞춰집니다)</li>
+        <li><b>① 제목과 개요</b>: 왼쪽 양식 칸에서 담당자가 정한 제목 양식을 고르면 제목이 채워집니다. <b>복사</b>를 눌러 에듀파인 제목에 그대로 붙여 넣으세요. (제목을 그대로 써야 나중에 에듀파인 집행액이 자동으로 맞춰집니다)</li>
         <li>품의 개요: 문구(물품, 업추비 등)를 고르고 용도와 구매처를 넣으면 개요가 만들어집니다. 필요하면 바로 고친 뒤 <b>개요 복사</b>.</li>
+        <li><b>② 살 물품 적기</b>: 내용, 수량, 예상단가는 필수이고 합계는 자동입니다. 내용을 쓰고 어느 칸에서든 Enter를 누르면 다음 행이 생깁니다. 엑셀에서 복사해 첫 칸에 붙여 넣어도 되고, <b>견적서 파일을 이 칸에 끌어다 놓으면</b>(여러 개 가능) 품목이 바로 들어옵니다. 지마켓, 아이스크림몰, 학교장터, 아람과학사, 이마트몰, YES24, 키드키즈몰 견적서와 에듀파인 품목내역 양식을 읽습니다. <b>✨ AI로 읽기</b> 버튼이 보이는 학교(관리자가 Gemini 키를 넣은 경우)는 쇼핑몰 장바구니 화면의 글을 복사해 붙여 넣거나 화면 캡처를 붙여 넣기(Ctrl+V)만 해도 품목을 읽어 줍니다. 읽은 결과는 확인 후 넣습니다.</li>
         <li><b>③ 저장하고 에듀파인에 옮기기</b>: 화면 아래에 항상 떠 있는 <b>저장</b>을 누른 뒤, <b>에듀파인 업로드 양식 받기</b> 버튼으로 xlsx를 내려받아 에듀파인 품의의 품목 업로드에 넣으면 물품이 한 번에 등록됩니다.</li>
         <li>에듀파인에 기안을 올렸으면 <b>기안 완료</b>에 체크하고 <b>저장</b>. 이때부터 사용액과 잔액에 반영됩니다.</li>
       </ol>
       <ul>
-        <li>실제 품의 금액이 품목 합계와 다르면(배송비 등) 품목 표 아래의 "실제 품의 금액이 품목 합계와 다르면 체크해서 직접 입력"에 체크하고 금액을 넣으세요. 그 금액이 사용액이 됩니다.</li>
-        <li>하늘색 칸이 직접 쓰거나 고르는 곳입니다. 색이 없는 숫자와 글은 자동으로 계산되거나 보기만 하는 내용입니다.</li>
+        <li>실제 품의 금액이 품목 합계와 다르면(배송비 등) 품목 표 아래의 "품목 합계 직접 입력"에 체크하고 금액을 넣으세요. 그 금액이 사용액이 됩니다.</li>
+        <li>연한 노란색 칸이 직접 쓰거나 고르는 곳이고, 연한 빨간색 칸은 가장 중요한 품의 제목입니다. 색이 없는 숫자와 글은 자동으로 계산되거나 보기만 하는 내용입니다.</li>
         <li>품의를 고치려면 목록에서 품의를 클릭해 수정 후 저장, 잘못 만든 품의는 <b>품의 삭제</b>.</li>
         <li>견적서가 읽히지 않으면 안내창이 뜹니다. 쇼핑몰에서 견적서를 엑셀(또는 이마트몰은 PDF)로 저장한 파일을 쓰세요.</li>
       </ul>
@@ -877,16 +879,34 @@
       <div id="uEditor" style="display:none;margin-top:18px;border-top:1px solid var(--line);padding-top:6px">
 
         <div class="flowbar" id="flowBar">
-          <span class="fs"><b>1</b>살 물품 적기</span><span class="ar">›</span>
-          <span class="fs"><b>2</b>제목과 개요 확인</span><span class="ar">›</span>
+          <span class="fs"><b>1</b>제목과 개요</span><span class="ar">›</span>
+          <span class="fs"><b>2</b>살 물품 적기</span><span class="ar">›</span>
           <span class="fs"><b>3</b>저장하고 에듀파인에 옮기기</span><span class="ar">›</span>
           <span class="fs"><b>4</b>기안 완료 체크</span>
         </div>
 
+        <!-- ② 제목과 개요 -->
+        <div class="stepbox" id="stepDoc">
+          <div class="steph"><span class="num"></span><h3>제목과 개요</h3></div>
+          <div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><label class="f" style="font-weight:700;font-size:16px;color:var(--ink);margin:0">품의 제목 <span style="color:var(--danger)">*</span></label><span style="color:#c2410c;font-weight:700;font-size:15px">에듀파인에도 이 제목 그대로 붙여 넣기 (원인행위액 자동 반영)</span></div>
+          <div style="display:flex;gap:8px;margin-top:6px"><select id="pTitleSel" style="width:17%;min-width:170px" title="예산 담당자 제공 제목 양식 — 고르면 오른쪽 제목 칸에 채워집니다" onchange="pTitlePick()"></select><input type="text" id="pTitle" class="title-in" style="flex:1;font-size:16px" placeholder="왼쪽 양식에서 고르면 채워집니다. 직접 고쳐도 됩니다" oninput="titleChanged()"><button class="btn soft" onclick="copyText(titleValue(),'제목')">제목 복사</button></div>
+
+          <label class="f" style="font-weight:700;font-size:16px;color:var(--ink);margin-top:18px">품의 개요 <span class="hint" style="margin:0;display:inline;font-weight:400">물품을 적으면 자동 작성</span></label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:8px">
+            <span><label class="f">문구 종류</label><select id="gPhrase" style="min-width:180px" onchange="genBody()"></select></span>
+            <span><label class="f">용도</label><input type="text" id="gUse" style="width:200px" placeholder="예: 독서교육" title="문구의 {용도} 자리에 들어갑니다" oninput="genBody()"></span>
+            <span><label class="f">구매처</label><span style="display:flex;gap:6px"><select id="gVendor" style="min-width:150px" title="문구의 {구매처} 자리에 들어갑니다" onchange="vendorPick()"></select><input type="text" id="gVendorText" style="width:150px;display:none" placeholder="구매처 직접 입력" oninput="genBody()"></span></span>
+            <button class="btn text" onclick="genBody(true)" title="직접 고친 내용을 버리고 품목과 용도에 맞춰 개요를 다시 만듭니다">↻ 개요 다시 만들기</button>
+            <span style="margin-left:auto"><button class="btn soft" onclick="copyText($('gBody').value,'품의 개요')">개요 복사</button></span>
+          </div>
+          <textarea id="gBody" style="min-height:170px;font-family:inherit"></textarea>
+          <div class="hint">직접 수정 가능</div>
+        </div>
+
         <!-- ① 품목 입력 -->
         <div class="stepbox dropz" id="iDrop" data-drop="견적서 파일을 여기에 놓으세요">
-          <div class="steph"><span class="num"></span><h3>살 물품 적기</h3><span class="r">합계는 수량 × 예상단가로 자동 계산됩니다</span></div>
-          <div class="hint" style="margin:-4px 0 10px;font-size:14px;color:var(--ink-2)">한 줄에 물품 하나씩 적습니다. 어느 칸에서든 <b>Enter</b>를 누르면 다음 행이 생깁니다. 엑셀에서 복사해 붙여 넣거나 견적서 파일을 이 칸에 끌어다 놓아도 됩니다.</div>
+          <div class="steph"><span class="num"></span><h3>살 물품 적기</h3></div>
+          <div class="hint" style="margin:-4px 0 10px;font-size:14px;color:var(--ink-2)"><b>Enter</b> 입력 시 다음 행 추가 · 엑셀 복사 붙여넣기 가능 · 견적서 파일 끌어다 놓기 가능</div>
           <div id="cpBox" style="display:none"></div>
           <div style="overflow-x:auto"><table class="edit" id="iTable"><thead><tr>
             <th style="width:30px"><input type="checkbox" onchange="iSelAll(this.checked)" title="전체 선택"></th><th class="clsCol" style="width:52px">반</th><th>내용 <span style="color:var(--danger)">*</span></th><th style="width:16%">규격</th><th style="width:7%">단위</th><th style="width:7%">수량 <span style="color:var(--danger)">*</span></th><th style="width:11%">예상단가 <span style="color:var(--danger)">*</span></th><th style="width:10%">합계</th><th style="width:11%">구매처</th><th style="width:56px">링크</th><th style="width:32px"></th>
@@ -902,43 +922,25 @@
               <button class="btn text danger" onclick="deleteItems('all')">전체 삭제</button></span>
           </div>
           <div id="adjWrap" style="display:flex;gap:8px;align-items:center;font-size:14px;margin-top:8px;color:var(--ink-2)">
-            <label style="display:flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap" title="실제 품의 금액이 품목 합계와 다를 때 합계를 직접 지정합니다. 이 금액이 사용액에 반영됩니다."><input type="checkbox" id="pAdjOn" onchange="adjToggle()"> 실제 품의 금액이 품목 합계와 다르면 체크해서 직접 입력</label>
+            <label style="display:flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap" title="실제 품의 금액이 품목 합계와 다를 때 합계를 직접 지정합니다. 이 금액이 사용액에 반영됩니다."><input type="checkbox" id="pAdjOn" onchange="adjToggle()"> 품목 합계 직접 입력 <span class="hint" style="margin:0">실제 품의 금액이 다를 때</span></label>
             <input type="text" inputmode="numeric" id="pAdj" style="width:130px;display:none;text-align:right" placeholder="금액" onblur="this.value=this.value?won(this.value.replace(/[^0-9]/g,'')):''"></div>
-        </div>
-
-        <!-- ② 제목과 개요 -->
-        <div class="stepbox" id="stepDoc">
-          <div class="steph"><span class="num"></span><h3>제목과 개요 확인</h3><span class="r">에듀파인 품의에 그대로 붙여 넣을 내용입니다</span></div>
-          <div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><label class="f" style="font-weight:700;font-size:16px;color:var(--ink);margin:0">품의 제목 <span style="color:var(--danger)">*</span></label><span class="hint" style="margin:0">에듀파인에도 이 제목 그대로 써야 원인행위액이 자동으로 반영됩니다</span></div>
-          <div style="display:flex;gap:8px;margin-top:6px"><select id="pTitleSel" style="width:17%;min-width:170px" title="예산 담당자 제공 제목 양식 — 고르면 오른쪽 제목 칸에 채워집니다" onchange="pTitlePick()"></select><input type="text" id="pTitle" class="title-in" style="flex:1;font-size:16px" placeholder="왼쪽 양식에서 고르면 채워집니다. 직접 고쳐도 됩니다" oninput="titleChanged()"><button class="btn soft" onclick="copyText(titleValue(),'제목')">제목 복사</button></div>
-
-          <label class="f" style="font-weight:700;font-size:16px;color:var(--ink);margin-top:18px">품의 개요 <span class="hint" style="margin:0;display:inline;font-weight:400">물품을 적으면 자동으로 만들어집니다. 아래 세 칸은 필요할 때만 바꾸세요</span></label>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:8px">
-            <span><label class="f">문구 종류</label><select id="gPhrase" style="min-width:180px" onchange="genBody()"></select></span>
-            <span><label class="f">용도</label><input type="text" id="gUse" style="width:200px" placeholder="예: 독서교육" title="문구의 {용도} 자리에 들어갑니다" oninput="genBody()"></span>
-            <span><label class="f">구매처</label><span style="display:flex;gap:6px"><select id="gVendor" style="min-width:150px" title="문구의 {구매처} 자리에 들어갑니다" onchange="vendorPick()"></select><input type="text" id="gVendorText" style="width:150px;display:none" placeholder="구매처 직접 입력" oninput="genBody()"></span></span>
-            <button class="btn text" onclick="genBody(true)" title="직접 고친 내용을 버리고 품목과 용도에 맞춰 개요를 다시 만듭니다">↻ 개요 다시 만들기</button>
-            <span style="margin-left:auto"><button class="btn soft" onclick="copyText($('gBody').value,'품의 개요')">개요 복사</button></span>
-          </div>
-          <textarea id="gBody" style="min-height:170px;font-family:inherit"></textarea>
-          <div class="hint">직접 고쳐도 됩니다. 직접 고친 뒤에는 물품을 바꿔도 덮어쓰지 않습니다.</div>
         </div>
 
         <!-- ③ 저장하고 에듀파인에 옮기기 -->
         <div class="stepbox" id="stepOut">
           <div class="steph"><span class="num"></span><h3>저장하고 에듀파인에 옮기기</h3></div>
           <ul class="todo">
-            <li><b>1</b><span>아래 <b>저장</b>을 누릅니다. 저장만 한 품의는 "작성 중"으로 남습니다.</span></li>
-            <li><b>2</b><span>에듀파인 품의에 <b>제목 복사</b>, <b>개요 복사</b>로 붙여 넣고, 물품은 아래 파일을 받아 에듀파인에 올립니다.</span></li>
-            <li><b>3</b><span>에듀파인에서 기안했으면 아래 <b>기안 완료</b>에 체크하고 다시 저장합니다. 그때부터 사용액에 반영됩니다.</span></li>
+            <li><b>1</b><span><b>저장</b></span></li>
+            <li><b>2</b><span>에듀파인 품의에 <b>제목 복사</b>, <b>개요 복사</b>로 붙여 넣고 아래 파일 업로드</span></li>
+            <li><b>3</b><span>에듀파인 기안 후 <b>기안 완료</b> 체크하고 다시 저장 (이때 사용액 반영)</span></li>
           </ul>
-          <div id="xlsxWrap" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px"><button class="btn soft" onclick="downloadItemsXlsx()">⬇ 에듀파인 업로드 양식 받기</button><span class="hint" style="margin:0">에듀파인 품의에 업로드하면 물품이 자동 등록됩니다</span></div>
+          <div id="xlsxWrap" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px"><button class="btn soft" onclick="downloadItemsXlsx()">⬇ 에듀파인 업로드 양식 받기</button><span class="hint" style="margin:0">에듀파인에 올리면 물품 자동 등록</span></div>
         </div>
 
         <div class="savebar" id="saveBar">
           <button class="btn text danger" id="delBtn" onclick="deletePumui()">품의 삭제</button>
           <span style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-            <label id="doneWrap" style="display:flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap"><input type="checkbox" id="pDone" style="width:18px;height:18px"> <b>기안 완료</b> <span class="hint" style="margin:0">에듀파인 기안을 마쳤으면 체크</span></label>
+            <label id="doneWrap" style="display:flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap"><input type="checkbox" id="pDone" style="width:18px;height:18px"> <b>기안 완료</b> <span class="hint" style="margin:0">에듀파인 기안 후 체크</span></label>
             <button class="btn primary big" onclick="savePumui()">저장</button></span>
         </div>
 
