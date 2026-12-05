@@ -42,7 +42,8 @@
   .side{width:250px;flex:none;position:sticky;top:var(--topH,56px);height:calc(100vh - var(--topH,56px));overflow-y:auto;padding:22px 18px;border-right:1px solid var(--line);background:var(--panel)}
   .side h4{margin:0 0 6px;font-size:13px;color:var(--ink-3);font-weight:600;letter-spacing:.02em}
   .side .blk{margin-bottom:22px}
-  .side select{width:100%;margin-bottom:6px}
+  .side select{width:100%;margin-bottom:6px;background:#fff;border-color:var(--line)}
+  #pTitleSel{background:#fff;border-color:var(--line)}
   .side .btn{width:100%}
   .side .sub{font-size:13px;margin-top:6px}
   .home-steps>div{padding:6px 0;border-bottom:1px solid var(--line-2);font-size:14.5px;line-height:1.6}
@@ -289,7 +290,6 @@
   <span class="school" id="hdSchool" style="cursor:pointer" title="홈 화면으로" onclick="goHome()">교육활동 예산 관리</span>
   <span class="year" id="hdYear"></span>
   <span class="year" style="font-size:12px">made by 너펑이</span>
-  <span class="legend" title="노란 칸은 직접 쓰거나 고르는 곳입니다. 연한 빨간 칸은 품의 제목입니다. 색이 없는 숫자와 글은 자동으로 계산되거나 보기만 하는 내용입니다."><i></i>노란 칸에 입력합니다</span>
   <span class="crumb" id="hdCrumb"></span>
 </div></div>
 
@@ -357,12 +357,11 @@
         <li>예산 표에서 쓸 예산 행을 클릭 → <b>새 품의 만들기</b></li>
         <li><b>① 제목과 개요</b>: 왼쪽 양식 칸에서 담당자가 정한 제목 양식을 고르면 제목이 채워집니다. <b>복사</b>를 눌러 에듀파인 제목에 그대로 붙여 넣으세요. (제목을 그대로 써야 나중에 에듀파인 집행액이 자동으로 맞춰집니다)</li>
         <li>품의 개요: 문구(물품, 업추비 등)를 고르고 용도와 구매처를 넣으면 개요가 만들어집니다. 필요하면 바로 고친 뒤 <b>개요 복사</b>.</li>
-        <li><b>② 살 물품 적기</b>: 내용, 수량, 예상단가는 필수이고 합계는 자동입니다. 내용을 쓰고 어느 칸에서든 Enter를 누르면 다음 행이 생깁니다. 엑셀에서 복사해 첫 칸에 붙여 넣어도 되고, <b>견적서 파일을 이 칸에 끌어다 놓으면</b>(여러 개 가능) 품목이 바로 들어옵니다. 지마켓, 아이스크림몰, 학교장터, 아람과학사, 이마트몰, YES24, 키드키즈몰 견적서와 에듀파인 품목내역 양식을 읽습니다. <b>✨ AI로 읽기</b> 버튼이 보이는 학교(관리자가 Gemini 키를 넣은 경우)는 쇼핑몰 장바구니 화면의 글을 복사해 붙여 넣거나 화면 캡처를 붙여 넣기(Ctrl+V)만 해도 품목을 읽어 줍니다. 읽은 결과는 확인 후 넣습니다.</li>
+        <li><b>② 품목</b>: 내용, 수량, 예상단가는 필수이고 합계는 자동입니다. 내용을 쓰고 어느 칸에서든 Enter를 누르면 다음 행이 생깁니다. 엑셀에서 복사해 첫 칸에 붙여 넣어도 되고, <b>견적서 파일을 이 칸에 끌어다 놓으면</b>(여러 개 가능) 품목이 바로 들어옵니다. 지마켓, 아이스크림몰, 학교장터, 아람과학사, 이마트몰, YES24, 키드키즈몰 견적서와 에듀파인 품목내역 양식을 읽습니다. <b>✨ 너펑(AI)로 읽기</b> 버튼이 보이는 학교(관리자가 Gemini 키를 넣은 경우)는 쇼핑몰 장바구니 화면의 글을 복사해 붙여 넣거나 화면 캡처를 붙여 넣기(Ctrl+V)만 해도 품목을 읽어 줍니다. 읽은 결과는 확인 후 넣습니다.</li>
         <li><b>③ 저장하고 에듀파인에 옮기기</b>: 화면 아래에 항상 떠 있는 <b>저장</b>을 누른 뒤, <b>에듀파인 업로드 양식 받기</b> 버튼으로 xlsx를 내려받아 에듀파인 품의의 품목 업로드에 넣으면 물품이 한 번에 등록됩니다.</li>
         <li>에듀파인에 기안을 올렸으면 <b>기안 완료</b>에 체크하고 <b>저장</b>. 이때부터 사용액과 잔액에 반영됩니다.</li>
       </ol>
       <ul>
-        <li>실제 품의 금액이 품목 합계와 다르면(배송비 등) 품목 표 아래의 "품목 합계 직접 입력"에 체크하고 금액을 넣으세요. 그 금액이 사용액이 됩니다.</li>
         <li>연한 노란색 칸이 직접 쓰거나 고르는 곳이고, 연한 빨간색 칸은 가장 중요한 품의 제목입니다. 색이 없는 숫자와 글은 자동으로 계산되거나 보기만 하는 내용입니다.</li>
         <li>품의를 고치려면 목록에서 품의를 클릭해 수정 후 저장, 잘못 만든 품의는 <b>품의 삭제</b>.</li>
         <li>견적서가 읽히지 않으면 안내창이 뜹니다. 쇼핑몰에서 견적서를 엑셀(또는 이마트몰은 PDF)로 저장한 파일을 쓰세요.</li>
@@ -394,7 +393,7 @@
         <li>에듀파인 예산 구조대로 세부사업, 세부항목명, 원가통계비목, 산출내역, 예산액을 넣습니다. <b>산출내역이 예산 이름</b>으로 화면에 쓰입니다.</li>
         <li><b>양식 다운로드 (xlsx)</b>로 양식을 받아 채운 뒤 <b>파일로 가져오기</b>를 하면 한 번에 들어갑니다. 엑셀에서 여러 행(6열)을 복사해 첫 칸에 붙여 넣어도 됩니다.</li>
         <li>행 끝의 ⧉ 로 행을 복사하면 비슷한 항목을 빠르게 넣을 수 있습니다. 마지막에 <b>등록(저장)</b>.</li>
-        <li><b>✨ AI로 읽기</b>(관리자가 Gemini 키를 넣은 학교): 에듀파인 예산 화면을 캡처해 붙여 넣으면 세부사업, 세부항목명, 원가통계비목, 산출내역, 예산액을 읽어 표에 넣어 줍니다. 목록이 길면 여러 장을 넣고, 숫자는 꼭 한 번 확인하세요.</li>
+        <li><b>✨ 너펑(AI)로 읽기</b>(관리자가 Gemini 키를 넣은 학교): 에듀파인 예산 화면을 캡처해 붙여 넣으면 세부사업, 세부항목명, 원가통계비목, 산출내역, 예산액을 읽어 표에 넣어 줍니다. 목록이 길면 여러 장을 넣고, 숫자는 꼭 한 번 확인하세요.</li>
       </ul>
       <h4>2. 예산 배부</h4>
       <table>
@@ -442,7 +441,7 @@
       <h3>관리자</h3>
       <h4>탭별 기능</h4>
       <table>
-        <tr><th>학교 설정</th><td>학교 이름, 학교 마크(올리면 화면 맨 위에 표시), 선생님들께 공유할 주소, AI 도우미(Gemini API 키와 모델. 넣으면 품목과 예산 화면에 "AI로 읽기" 버튼이 생김), 학년별 학급 수(0이면 화면에 안 보임), 학년 비밀번호 사용 여부와 학년별 비밀번호, 관리자 비밀번호 변경</td></tr>
+        <tr><th>학교 설정</th><td>학교 이름, 학교 마크(올리면 화면 맨 위에 표시), 선생님들께 공유할 주소, 너펑(AI) 도우미(Gemini API 키와 모델. 넣으면 품목과 예산 화면에 "너펑(AI)로 읽기" 버튼이 생김), 학년별 학급 수(0이면 화면에 안 보임), 학년 비밀번호 사용 여부와 학년별 비밀번호, 관리자 비밀번호 변경</td></tr>
         <tr><th>전담 관리</th><td>전담(예: 과학전담, 영어전담). 전담은 학년과 별도로 예산을 받고, 예산 사용자 목록에 나타납니다</td></tr>
         <tr><th>사용자 관리</th><td>예산배정 담당자의 이름 수정, 비밀번호 초기화, 삭제 (등록은 첫 화면에서 본인이 합니다)</td></tr>
         <tr><th>품의 문구</th><td>품의 개요에서 고르는 구매처 목록과, 모든 예산에서 고를 수 있는 기본 품의 개요 문구. 자리표시자 버튼을 눌러 {용도}, {소요예산}, {산출내역}, {품목표} 같은 칸을 넣습니다</td></tr>
@@ -476,7 +475,7 @@
       <p>배정액보다 많이 기안 완료한 상태입니다. 저장할 때 경고를 보고 진행한 것이니 담당자와 상의하세요.</p>
       <h4>견적서가 안 읽혀요.</h4>
       <p>지마켓, 아이스크림몰, 아람과학사, 키드키즈몰은 견적서를 엑셀로 저장한 파일, 학교장터와 YES24는 xlsx 파일, 이마트몰은 PDF로 저장한 파일만 됩니다. 에듀파인 품목내역 양식(내용, 규격, 수량, 예상단가)으로 된 엑셀은 어느 쇼핑몰 것이든 읽힙니다.</p>
-      <h4>"AI로 읽기" 버튼이 안 보여요.</h4>
+      <h4>"너펑(AI)로 읽기" 버튼이 안 보여요.</h4>
       <p>관리자가 학교 설정에 Gemini API 키를 넣은 학교에서만 보입니다. 키가 있는데 "무료 사용량을 넘었습니다"가 뜨면 그날 한도를 다 쓴 것이니 다음 날 다시 되고, 견적서 가져오기와 직접 입력은 그대로 됩니다.</p>
       <h4>비밀번호를 잊었어요.</h4>
       <p>담당자는 관리자에게 초기화를 요청하세요. 학년 비밀번호는 관리자의 학교 설정에서 볼 수 있습니다. 관리자 비밀번호는 관리자 탭의 "곤란할 때"를 보세요.</p>
@@ -571,8 +570,8 @@
           <div class="hint">png 또는 jpg 파일. 올리면 바로 저장되고, 화면 맨 위 학교 이름 왼쪽에 표시됩니다.</div>
         </div>
       </div>
-      <h3 style="margin:22px 0 8px">AI 도우미 (Gemini)</h3>
-      <div class="hint">구글 Gemini API 키를 넣으면 품의 품목(장바구니 글이나 캡처)과 예산 등록(에듀파인 화면 캡처)을 AI가 읽어 채워 줍니다. 비워 두면 AI 버튼이 보이지 않습니다.</div>
+      <h3 style="margin:22px 0 8px">너펑(AI) 도우미 (Gemini)</h3>
+      <div class="hint">구글 Gemini API 키를 넣으면 품의 품목(장바구니 글이나 캡처)과 예산 등록(에듀파인 화면 캡처)을 너펑(AI)가 읽어 채워 줍니다. 비워 두면 너펑(AI) 버튼이 보이지 않습니다.</div>
       <div class="grid c2" style="margin-top:10px">
         <div><label class="f">Gemini API 키</label><div style="display:flex;gap:6px"><input type="password" id="sAiKey" style="flex:1" placeholder="AIza…" autocomplete="off"><button class="btn small" type="button" onclick="const i=$('sAiKey');i.type=i.type==='password'?'text':'password'">보기</button></div></div>
         <div><label class="f">모델 이름 <span class="hint" style="margin:0;display:inline">(보통 비워 둡니다. 비우면 이 키로 쓸 수 있는 최신 flash 모델을 자동으로 찾아 씁니다)</span></label><input type="text" id="sAiModel" style="width:100%" placeholder="비워 두면 자동"></div>
@@ -581,7 +580,7 @@
       <details style="margin-top:8px"><summary class="hint" style="cursor:pointer;margin:0">키 받는 방법과 주의할 점</summary>
         <ol class="hint" style="margin:6px 0 0;padding-left:20px">
           <li>aistudio.google.com 에 개인 구글 계정으로 접속 → "Get API key" → "API 키 만들기" → 키를 복사해 위 칸에 넣고 저장합니다.</li>
-          <li>무료 등급으로 충분합니다. 결제 수단을 등록하지 않으면 한도를 넘어도 비용이 생기지 않고, 그날은 AI 읽기만 쉬었다가 다음 날 다시 됩니다.</li>
+          <li>무료 등급으로 충분합니다. 결제 수단을 등록하지 않으면 한도를 넘어도 비용이 생기지 않고, 그날은 너펑(AI) 읽기만 쉬었다가 다음 날 다시 됩니다.</li>
           <li>이 키는 선생님들 브라우저에서 바로 쓰이므로 프로그램을 여는 사람은 누구나 볼 수 있습니다. 다른 곳에서 못 쓰게 하려면 Google Cloud 콘솔 → API 및 서비스 → 사용자 인증 정보 → 이 키 → 애플리케이션 제한사항 "웹사이트"에 우리 프로그램 주소(https://계정이름.github.io/*)를 넣으세요.</li>
         </ol>
       </details>
@@ -697,7 +696,7 @@
         <button class="btn small" onclick="downloadBudgetForm()">양식 다운로드 (xlsx)</button>
         <button class="btn small" onclick="$('bFile').click()">파일로 가져오기 (xlsx·csv)</button>
         <input type="file" id="bFile" accept=".xlsx,.xls,.csv" style="display:none" onchange="budgetFilePicked(this)">
-        <button class="btn small ai aiOnly" onclick="aiOpen('budget')" title="에듀파인 예산 화면을 캡처해 붙여 넣으면 AI가 항목을 읽어 표에 넣어 줍니다">✨ AI로 읽기 (에듀파인 화면 캡처)</button>
+        <button class="btn small ai aiOnly" onclick="aiOpen('budget')" title="에듀파인 예산 화면을 캡처해 붙여 넣으면 너펑(AI)가 항목을 읽어 표에 넣어 줍니다">✨ 너펑(AI)로 읽기 (에듀파인 화면 캡처)</button>
         <span class="hint" style="margin:0">양식의 열 순서: 세부사업 · 세부항목명 · 원가통계비목 · 산출내역 · 예산액. 가져온 행은 표 아래에 추가되며 <b>등록(저장)</b>을 눌러야 반영됩니다.</span></div>
       <div class="dropz" id="bDrop" data-drop="예산 파일(xlsx·csv)을 여기에 놓으세요"><table class="edit" id="bTable"><thead><tr>
         <th style="width:13%">세부사업</th><th style="width:14%">세부항목명</th><th style="width:12%">원가통계비목</th><th>산출내역</th><th style="width:9%">예산액</th><th style="width:8%">배부</th><th style="width:8%">사용</th><th style="width:8%">잔액</th><th style="width:60px"></th>
@@ -880,7 +879,7 @@
 
         <div class="flowbar" id="flowBar">
           <span class="fs"><b>1</b>제목과 개요</span><span class="ar">›</span>
-          <span class="fs"><b>2</b>살 물품 적기</span><span class="ar">›</span>
+          <span class="fs"><b>2</b>품목</span><span class="ar">›</span>
           <span class="fs"><b>3</b>저장하고 에듀파인에 옮기기</span><span class="ar">›</span>
           <span class="fs"><b>4</b>기안 완료 체크</span>
         </div>
@@ -888,10 +887,10 @@
         <!-- ② 제목과 개요 -->
         <div class="stepbox" id="stepDoc">
           <div class="steph"><span class="num"></span><h3>제목과 개요</h3></div>
-          <div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><label class="f" style="font-weight:700;font-size:16px;color:var(--ink);margin:0">품의 제목 <span style="color:var(--danger)">*</span></label><span style="color:#c2410c;font-weight:700;font-size:15px">에듀파인에도 이 제목 그대로 붙여 넣기 (원인행위액 자동 반영)</span></div>
+          <div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><label class="f" style="font-weight:700;font-size:16px;color:var(--ink);margin:0">품의 제목 <span style="color:var(--danger)">*</span></label><span style="color:#c2410c;font-weight:700;font-size:15px">에듀파인에도 이 제목 그대로 붙여 넣기 (원인행위액 자동 반영) · 제목 수정 가능</span></div>
           <div style="display:flex;gap:8px;margin-top:6px"><select id="pTitleSel" style="width:17%;min-width:170px" title="예산 담당자 제공 제목 양식 — 고르면 오른쪽 제목 칸에 채워집니다" onchange="pTitlePick()"></select><input type="text" id="pTitle" class="title-in" style="flex:1;font-size:16px" placeholder="왼쪽 양식에서 고르면 채워집니다. 직접 고쳐도 됩니다" oninput="titleChanged()"><button class="btn soft" onclick="copyText(titleValue(),'제목')">제목 복사</button></div>
 
-          <label class="f" style="font-weight:700;font-size:16px;color:var(--ink);margin-top:18px">품의 개요 <span class="hint" style="margin:0;display:inline;font-weight:400">물품을 적으면 자동 작성</span></label>
+          <label class="f" style="font-weight:700;font-size:16px;color:var(--ink);margin-top:18px">품의 개요 <span class="hint" style="margin:0;display:inline;font-weight:400">아래 2. 품목 입력 시 내용 자동 반영</span></label>
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:8px">
             <span><label class="f">문구 종류</label><select id="gPhrase" style="min-width:180px" onchange="genBody()"></select></span>
             <span><label class="f">용도</label><input type="text" id="gUse" style="width:200px" placeholder="예: 독서교육" title="문구의 {용도} 자리에 들어갑니다" oninput="genBody()"></span>
@@ -905,9 +904,8 @@
 
         <!-- ① 품목 입력 -->
         <div class="stepbox dropz" id="iDrop" data-drop="견적서 파일을 여기에 놓으세요">
-          <div class="steph"><span class="num"></span><h3>살 물품 적기</h3></div>
+          <div class="steph"><span class="num"></span><h3>품목</h3><span id="cpBox" style="display:none;margin-left:auto"></span></div>
           <div class="hint" style="margin:-4px 0 10px;font-size:14px;color:var(--ink-2)"><b>Enter</b> 입력 시 다음 행 추가 · 엑셀 복사 붙여넣기 가능 · 견적서 파일 끌어다 놓기 가능</div>
-          <div id="cpBox" style="display:none"></div>
           <div style="overflow-x:auto"><table class="edit" id="iTable"><thead><tr>
             <th style="width:30px"><input type="checkbox" onchange="iSelAll(this.checked)" title="전체 선택"></th><th class="clsCol" style="width:52px">반</th><th>내용 <span style="color:var(--danger)">*</span></th><th style="width:16%">규격</th><th style="width:7%">단위</th><th style="width:7%">수량 <span style="color:var(--danger)">*</span></th><th style="width:11%">예상단가 <span style="color:var(--danger)">*</span></th><th style="width:10%">합계</th><th style="width:11%">구매처</th><th style="width:56px">링크</th><th style="width:32px"></th>
           </tr></thead><tbody></tbody><tfoot><tr class="tot-row"><td colspan="7" style="text-align:right">품목 합계</td><td class="num amt" id="iTotal">0</td><td colspan="3"></td></tr></tfoot></table></div>
@@ -915,15 +913,15 @@
             <button class="btn" onclick="addItemRow()">＋ 행 추가</button>
             <button class="btn" onclick="$('qFile').click()" title="지마켓 · 아이스크림몰 · 학교장터 · 아람과학사 · 이마트몰 · YES24 · 키드키즈몰 · 에듀파인 품목내역 양식">견적서 가져오기</button>
             <input type="file" id="qFile" accept=".xls,.xlsx,.htm,.html,.pdf" multiple style="display:none" onchange="quoteFilePicked(this)">
-            <button class="btn ai aiOnly" onclick="aiOpen('items')" title="장바구니 화면의 글을 복사해 붙여 넣거나 캡처 그림을 넣으면 AI가 품목을 읽어 줍니다">✨ AI로 읽기 (장바구니 글, 캡처)</button>
+            <button class="btn ai aiOnly" onclick="aiOpen('items')" title="장바구니 화면의 글을 복사해 붙여 넣거나 캡처 그림을 넣으면 너펑(AI)가 품목을 읽어 줍니다">✨ 너펑(AI)로 읽기 (장바구니 글, 캡처)</button>
             <span class="rare">
               <button class="btn text" onclick="downloadItemsFull()" title="구매처와 링크, 합계까지 들어간 전체 내역을 엑셀로 받습니다 (에듀파인 업로드 양식과는 다른 파일)">⬇ 품목 내역 받기</button>
               <button class="btn text" onclick="deleteItems('sel')" title="왼쪽 체크 칸에 표시한 줄을 지웁니다">선택 삭제</button>
               <button class="btn text danger" onclick="deleteItems('all')">전체 삭제</button></span>
           </div>
-          <div id="adjWrap" style="display:flex;gap:8px;align-items:center;font-size:14px;margin-top:8px;color:var(--ink-2)">
+          <div style="display:none"><div id="adjWrap">
             <label style="display:flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap" title="실제 품의 금액이 품목 합계와 다를 때 합계를 직접 지정합니다. 이 금액이 사용액에 반영됩니다."><input type="checkbox" id="pAdjOn" onchange="adjToggle()"> 품목 합계 직접 입력 <span class="hint" style="margin:0">실제 품의 금액이 다를 때</span></label>
-            <input type="text" inputmode="numeric" id="pAdj" style="width:130px;display:none;text-align:right" placeholder="금액" onblur="this.value=this.value?won(this.value.replace(/[^0-9]/g,'')):''"></div>
+            <input type="text" inputmode="numeric" id="pAdj" style="width:130px;display:none;text-align:right" placeholder="금액" onblur="this.value=this.value?won(this.value.replace(/[^0-9]/g,'')):''"></div></div>
         </div>
 
         <!-- ③ 저장하고 에듀파인에 옮기기 -->
@@ -1038,9 +1036,9 @@
   <div class="actions"><button class="btn" onclick="$('qModal').classList.remove('on');quoteNext()">취소</button><button class="btn primary" onclick="applyQuote()">품목에 추가</button></div>
 </div></div>
 
-<!-- AI 읽기 모달 (품목 / 예산 공용) -->
+<!-- 너펑(AI) 읽기 모달 (품목 / 예산 공용) -->
 <div class="modal-bg" id="aiModal"><div class="modal" style="max-width:900px">
-  <h3 id="aimTitle">✨ AI로 읽기</h3>
+  <h3 id="aimTitle">✨ 너펑(AI)로 읽기</h3>
   <div class="hint" id="aimHint"></div>
   <div class="aizone" id="aiZone" onclick="if(event.target===this)$('aiText').focus()">
     <div id="aiImgs" style="display:none;gap:8px;flex-wrap:wrap;margin-bottom:8px"></div>
@@ -2785,20 +2783,17 @@ function setEditorMode(mode, p){
 }
 function renderCpBox(p){
   if(!(U.isGrade && uCls===0)){ $('cpBox').style.display='none'; return; }
-  $('cpBox').style.display='block';
+  $('cpBox').style.display='flex';
   const locked = p.상태==='기안완료' || READONLY;
   const st = p.학급담기 ? Array.from({length:U.학급수},(_,i)=>i+1).map(c=>{ const amt=p.품목.filter(i=>i.반===c).reduce((t,i)=>t+i.수량*i.예상단가,0); const done=p.담기완료.includes(c); const over=p.반당한도&&amt>p.반당한도;
-      return `<span style="display:inline-flex;gap:4px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;background:${done?'var(--navy-tint)':'#fff'};${over?'color:var(--danger)':''}">${c}반 ${won(amt)}${done?' ✓':''}</span>`; }).join(' ') : '';
-  $('cpBox').innerHTML = `<div style="border:1px solid #bfe3c9;border-radius:var(--r);padding:10px 12px;margin-bottom:10px;background:#f3faf5">
-    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px">
-      <label style="display:flex;gap:6px;align-items:center;cursor:pointer;font-weight:600"><input type="checkbox" id="ccOn" ${p.학급담기?'checked':''} ${locked?'disabled':''} onchange="$('ccLimitWrap').style.display=this.checked?'inline-flex':'none'"> 각 학급에서 물품 담기</label>
-      <span id="ccLimitWrap" style="display:${p.학급담기?'inline-flex':'none'};gap:6px;align-items:center">반당 한도 <input type="text" inputmode="numeric" id="ccLimit" value="${p.반당한도?won(p.반당한도):''}" placeholder="없으면 비움" style="width:120px;text-align:right" ${locked?'disabled':''} onblur="this.value=this.value?won(this.value.replace(/[^0-9]/g,'')):''"> 원</span>
+      return `<span style="display:inline-flex;gap:4px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:12.5px;background:${done?'var(--navy-tint)':'#fff'};${over?'color:var(--danger)':''}">${c}반 ${won(amt)}${done?' ✓':''}</span>`; }).join('') : '';
+  const tip = p.학급담기 ? '각 반 담임이 자기 반 화면에서 담은 물품이 아래 표에 반 표시와 함께 모입니다. 학년 공통 물품은 여기서 직접 넣을 수 있습니다.' + (p.취합그룹?' 기안은 예산배정 담당자가 합니다.':'')
+      : '꺼져 있으면 학년에서 물품을 한꺼번에 넣습니다. 반마다 따로 고르게 하려면 켜고 반당 한도를 정한 뒤 적용을 누르세요.';
+  $('cpBox').innerHTML = `<span title="${tip}" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;font-size:14px;border:1px solid #bfe3c9;border-radius:8px;padding:4px 10px;background:#f3faf5">
+      <label style="display:flex;gap:6px;align-items:center;cursor:pointer;font-weight:600;white-space:nowrap"><input type="checkbox" id="ccOn" ${p.학급담기?'checked':''} ${locked?'disabled':''} onchange="$('ccLimitWrap').style.display=this.checked?'inline-flex':'none'"> 각 학급에서 물품 담기</label>
+      <span id="ccLimitWrap" style="display:${p.학급담기?'inline-flex':'none'};gap:6px;align-items:center;white-space:nowrap">반당 한도 <input type="text" inputmode="numeric" id="ccLimit" value="${p.반당한도?won(p.반당한도):''}" placeholder="없으면 비움" style="width:100px;text-align:right;padding:4px 8px" ${locked?'disabled':''} onblur="this.value=this.value?won(this.value.replace(/[^0-9]/g,'')):''"> 원</span>
       ${locked?'':`<button class="btn small" onclick="applyClassCollect()">적용</button>`}
-    </div>
-    <div class="hint" style="margin:6px 0 0">${p.학급담기
-      ? '각 반 담임이 자기 반 화면에서 담은 물품이 아래 표에 반 표시와 함께 모입니다. 학년 공통 물품은 여기서 직접 넣을 수 있습니다.' + (p.취합그룹?' 기안은 예산배정 담당자가 합니다.':'')
-      : '꺼져 있으면 학년에서 물품을 한꺼번에 넣습니다. 반마다 따로 고르게 하려면 켜고 반당 한도를 정한 뒤 적용을 누르세요.'}</div>
-    ${st?`<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${st}</div>`:''}</div>`;
+      ${st?`<span style="display:inline-flex;gap:4px;flex-wrap:wrap">${st}</span>`:''}</span>`;
 }
 async function applyClassCollect(){
   const on=$('ccOn').checked, limit=Number($('ccLimit').value.replace(/[^0-9]/g,''))||0;
@@ -3671,7 +3666,7 @@ async function loadLog(){
   $('logTable').querySelector('tbody').innerHTML = list.map(l=>`<tr><td style="white-space:nowrap;color:var(--ink-3)">${esc(l.일시)}</td><td>${esc(l.역할)}</td><td>${esc(l.작업)}</td><td>${esc(l.대상)}</td><td>${esc(l.요약)}</td></tr>`).join('') || '<tr><td class="empty">이력이 없습니다.</td></tr>';
 }
 
-// ───────── AI 도우미 (Gemini) ─────────
+// ───────── 너펑(AI) 도우미 (Gemini) ─────────
 // 관리자가 학교 설정에 넣은 Gemini API 키로, 선생님 브라우저에서 바로 Gemini에 묻는다 (서버 없음).
 const AI_BASE = 'https://generativelanguage.googleapis.com/v1beta';
 // 모델 이름은 구글이 자주 바꾸므로 고정하지 않는다. 키로 쓸 수 있는 모델 목록을 받아 최신 flash 계열부터 차례로 시도한다.
@@ -3722,7 +3717,7 @@ function aiMapError(status, msg, model){
 }
 async function geminiJson(parts, schema, key, model){
   key = key || aiKey(); model = (model || aiModel()).trim();
-  if(!key) throw new Error('관리자가 학교 설정에 Gemini API 키를 넣어야 AI 기능을 쓸 수 있습니다.');
+  if(!key) throw new Error('관리자가 학교 설정에 Gemini API 키를 넣어야 너펑(AI) 기능을 쓸 수 있습니다.');
   const tried = []; let lastErr = null;
   for(const m of await aiModelCandidates(key, model)){
     tried.push(m);
@@ -3741,9 +3736,9 @@ async function geminiJson(parts, schema, key, model){
     }
     const cand = (j.candidates||[])[0] || {};
     const text = ((cand.content||{}).parts||[]).map(p=>p.text||'').join('');
-    if(!text){ lastErr = new Error('AI가 답을 주지 않았습니다' + (cand.finishReason ? ` (${cand.finishReason})` : '') + '. 다시 시도해 보세요.'); continue; }
+    if(!text){ lastErr = new Error('너펑(AI)가 답을 주지 않았습니다' + (cand.finishReason ? ` (${cand.finishReason})` : '') + '. 다시 시도해 보세요.'); continue; }
     try{ const out = JSON.parse(text); aiState.working = m; out.__model = m; return out; }
-    catch(e){ lastErr = new Error('AI 답을 읽지 못했습니다. 다시 시도해 보세요.'); continue; }
+    catch(e){ lastErr = new Error('너펑(AI) 답을 읽지 못했습니다. 다시 시도해 보세요.'); continue; }
   }
   if(model) throw new Error((lastErr ? lastErr.message : '') + ' 관리자 → 학교 설정의 모델 이름을 비우면 쓸 수 있는 모델을 자동으로 찾습니다.');
   throw new Error((lastErr ? lastErr.message + ' ' : '') + `시도한 모델: ${tried.join(', ')}`);
@@ -3784,7 +3779,7 @@ const AI = { kind:'', imgs:[], rows:[], shipping:0 };
 const AI_COST_TYPES = /^(교육운영비|운영수당|학습준비물|업무추진비|여비|일반수용비|공공요금|공공요금 및 제세|시설비|자산취득비|급식비|복리후생비|연구개발비|행사비|지급수수료|임차료|기타)$/;
 const AI_KINDS = {
   items: {
-    title: '✨ AI로 품목 읽기', hint: '쇼핑몰 장바구니나 주문 화면에서 글을 드래그해 복사한 것을 붙여 넣거나, 화면을 캡처해 붙여 넣으세요(Ctrl+V). 그림 파일을 골라도 됩니다. 여러 장이면 모두 한 번에 읽습니다.',
+    title: '✨ 너펑(AI)로 품목 읽기', hint: '쇼핑몰 장바구니나 주문 화면에서 글을 드래그해 복사한 것을 붙여 넣거나, 화면을 캡처해 붙여 넣으세요(Ctrl+V). 그림 파일을 골라도 됩니다. 여러 장이면 모두 한 번에 읽습니다.',
     placeholder: '여기에 Ctrl+V — 장바구니 글 또는 캡처 그림', apply: '품목에 추가',
     prompt: '다음은 한국 쇼핑몰(지마켓, 쿠팡, 네이버, 아이스크림몰, 학교장터 등)의 장바구니, 주문, 견적 화면에서 복사한 글 또는 캡처한 그림입니다. 구매할 물품 목록을 추출하세요. '
       + 'name: 상품명(옵션이 있으면 상품명 뒤에 괄호로). spec: 규격이나 모델명(없으면 빈 문자열). unit: 단위(개, 세트, 권, 박스 등. 모르면 "개"). qty: 수량(정수). unitPrice: 개당 단가(원, 정수. 합계만 있으면 합계를 수량으로 나눔). '
@@ -3794,7 +3789,7 @@ const AI_KINDS = {
     toRows: out => (out.items||[]).map(it => ({ 내용:String(it.name||'').trim(), 규격:String(it.spec||'').trim(), 단위:String(it.unit||'개').trim()||'개', 수량:Math.max(0, Math.round(Number(it.qty)||0)), 예상단가:Math.max(0, Math.round(Number(it.unitPrice)||0)), 구매처:'', 선택:true })).filter(r=>r.내용),
   },
   budget: {
-    title: '✨ AI로 예산 읽기', hint: '에듀파인 세출예산 편성 화면(세부사업 → [초]세부항목 → 원가통계비목과 산출내역이 나무 모양으로 펼쳐진 화면)을 캡처해 붙여 넣으세요(Ctrl+V). 목록이 길면 여러 장을 캡처해 모두 넣으면 됩니다. 화면 글을 복사해 붙여 넣어도 됩니다.',
+    title: '✨ 너펑(AI)로 예산 읽기', hint: '에듀파인 세출예산 편성 화면(세부사업 → [초]세부항목 → 원가통계비목과 산출내역이 나무 모양으로 펼쳐진 화면)을 캡처해 붙여 넣으세요(Ctrl+V). 목록이 길면 여러 장을 캡처해 모두 넣으면 됩니다. 화면 글을 복사해 붙여 넣어도 됩니다.',
     placeholder: '여기에 Ctrl+V — 에듀파인 화면 캡처 또는 복사한 글', apply: '예산 표에 추가',
     prompt: '다음은 한국 학교 K-에듀파인 세출예산 편성 화면을 캡처한 그림 또는 복사한 글입니다. 화면은 나무 모양(트리)으로 세 단계입니다.\n'
       + '1) 가장 바깥(왼쪽) 줄: 세부사업 (예: 교과활동지원). 이 줄의 금액은 합계이므로 행으로 넣지 않습니다.\n'
@@ -3843,7 +3838,7 @@ async function aiRead(){
   const K = AI_KINDS[AI.kind]; const text = $('aiText').value.trim();
   if(!text && !AI.imgs.length) return toast('글을 붙여 넣거나 그림을 넣어 주세요', true);
   const parts = [{ text: K.prompt + (text ? '\n\n[복사한 글]\n' + text.slice(0, 20000) : '') }, ...AI.imgs.map(im=>im.part)];
-  $('aiMsg').style.color = 'var(--ink-3)'; $('aiMsg').textContent = 'AI가 읽는 중입니다… (보통 5~15초)'; $('aiReadBtn').disabled = true;
+  $('aiMsg').style.color = 'var(--ink-3)'; $('aiMsg').textContent = '너펑(AI)가 읽는 중입니다… (보통 5~15초)'; $('aiReadBtn').disabled = true;
   try{
     const out = await geminiJson(parts, K.schema); AI.model = out.__model || '';
     AI.rows = K.toRows(out); AI.shipping = Math.max(0, Math.round(Number(out.shipping)||0));
