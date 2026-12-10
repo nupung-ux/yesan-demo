@@ -2712,7 +2712,7 @@ function renderUserTable(){
       return `<tr class="pick ${iMode==='common'&&uAlloc===a.배부id?'sel':''}" onclick="uPickAlloc('${a.배부id}')"><td><b>${esc(a.예산명)}</b><div class="hint" style="margin:0">${esc(a.세부사업)} · ${esc(a.담당자)}</div></td>
       <td class="amt" style="text-align:right">${won(a.배부액)}<div class="hint" style="margin:0;font-size:12px">잔액 ${won(a.배부액-Object.values(a.사용).reduce((t,v)=>t+v,0))}</div></td>${cell(a.반별[0],a.사용[0])}${cs}
       <td class="amt" style="text-align:right;font-weight:600">${won((a.반별[0]||0)-(a.사용[0]||0))}</td>
-      <td class="ops">${a.담당자품의 ? '<span class="cls-tag" title="예산배정 담당자가 모아서 품의하는 예산은 반별로 분배하지 않습니다. 반별로 담으려면 품의에서 각 학급에서 물품 담기를 켜세요.">담당자 품의</span>' : `<button class="btn small" onclick="event.stopPropagation();openDist('${a.배부id}')">분배</button>`}</td></tr>`; }).join('');
+      <td class="ops">${a.담당자품의 ? '<span class="cls-tag" title="예산배정 담당자가 모아서 품의하는 예산은 반별로 분배하지 않습니다. 반별로 담으려면 품의에서 각 학급에서 물품 담기를 켜세요.">담당자 품의</span>' : `<button class="btn small" title="각 학급에 예산을 나누고 학급에서 품의할 때 사용하세요." onclick="event.stopPropagation();openDist('${a.배부id}')">분배</button>`}</td></tr>`; }).join('');
   } else {
     $('uBudgetTitle').innerHTML = U.isGrade ? `<span class="badge cls">우리 반</span>${U.target}학년 ${uCls}반 예산` : `${esc(U.label)} 예산`;
     $('uBudgetHint').textContent = '행을 클릭하면 품의를 관리합니다.';
