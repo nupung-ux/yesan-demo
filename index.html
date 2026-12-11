@@ -2252,6 +2252,16 @@ function navMark(){
   $('navQuick').classList.toggle('on', on==='sc-quick');
   $('navAdmin').classList.toggle('on', on==='sc-admin');
   $('sideCur').classList.toggle('on', on==='sc-user' || on==='sc-manager');
+  sideSync();
+}
+/** 왼쪽 선택 상자에 지금 들어가 있는 학년·전담, 담당자 이름이 보이게 */
+function sideSync(){
+  const none = $('sideCur').textContent === '역할을 선택하세요';
+  const isUser = !none && lastScreen === 'user' && usr, isMgr = !none && lastScreen === 'manager' && mgr;
+  let uv = '';
+  if(isUser){ uv = 't' + usr.target; if(!$('selUser').querySelector(`option[value="${uv}"]`)) uv = 'g' + usr.target + '-0'; if(!$('selUser').querySelector(`option[value="${uv}"]`)) uv = ''; }
+  $('selUser').value = uv;
+  $('selManager').value = isMgr ? mgr.id : '';
 }
 function tab(btn){
   const id = btn.dataset.tab;
@@ -2387,7 +2397,7 @@ async function managerGo(){
   mgr = { id: m.id, 이름: m.이름, pw };
   await loadManager();
   go('manager'); sessSave({role:'mgr', id:m.id, pw});
-  $('sideCur').textContent = `${m.이름} 담당자`;
+  $('sideCur').textContent = `${m.이름} 담당자`; sideSync();
 }
 
 // ───────── 예산배정 담당자 화면 ─────────
@@ -2854,7 +2864,7 @@ async function userGo(){
   uAlloc=null; uP=null; $('uPumuiPanel').style.display='none';
   await loadUser(isGrade ? Number(v.slice(1).split('-')[1]) : 0);
   go('user'); sessSave({role:'user', target:dataTarget, label, cls:uCls});
-  $('sideCur').textContent = U.label;
+  $('sideCur').textContent = U.label; sideSync();
   memSave({target:dataTarget, label, cls:uCls, isGrade, pw: gradePw});   // 이 컴퓨터에 마지막으로 들어간 학급을 늘 기억
 }
 function showNext(title, body){ $('nextTitle').textContent=title; $('nextBody').textContent=body; go('next'); }
@@ -3728,6 +3738,7 @@ function qkPhSave(){
   QK.phrases = list; qkStore.set('phrases', list); qkRenderPhrases(0); $('qkPhModal').classList.remove('on'); qkGen(true); toast('문구를 저장했습니다');
 }
 makeDrop($('qkDrop'), fs => quoteFilePicked({files:fs}));
+new MutationObserver(() => sideSync()).observe($('sideCur'), {childList:true, characterData:true, subtree:true});   // 역할 표시가 바뀌면 선택 상자도 맞춤
 
 makeDrop($('bDrop'), fs=>budgetFilePicked({files:fs}));
 // 화면 어디에 놓아도 브라우저가 파일을 열지 않도록
