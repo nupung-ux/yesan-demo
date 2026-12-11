@@ -358,7 +358,7 @@
         <li><b>① 제목과 개요</b>: 왼쪽 양식 칸에서 담당자가 정한 제목 양식을 고르면 제목이 채워집니다. <b>복사</b>를 눌러 에듀파인 제목에 그대로 붙여 넣으세요. (제목을 그대로 써야 나중에 에듀파인 집행액이 자동으로 맞춰집니다)</li>
         <li>품의 개요: 문구(물품, 업추비 등)를 고르고 용도와 구매처를 넣으면 개요가 만들어집니다. 필요하면 바로 고친 뒤 <b>개요 복사</b>.</li>
         <li><b>② 품목</b>: 내용, 수량, 예상단가는 필수이고 합계는 자동입니다. 내용을 쓰고 어느 칸에서든 Enter를 누르면 다음 행이 생깁니다. 엑셀에서 복사해 첫 칸에 붙여 넣어도 되고, <b>견적서 파일을 이 칸에 끌어다 놓으면</b>(여러 개 가능) 품목이 바로 들어옵니다. 지마켓, 아이스크림몰, 학교장터, 아람과학사, 이마트몰, YES24, 키드키즈몰 견적서와 에듀파인 품목내역 양식을 읽습니다. 이 목록에 없는 견적서 파일을 넣으면 "읽을 수 없는 견적서" 창이 뜨는데, 거기서 <b>✨ 너펑(AI)로 읽기</b>를 누르면 파일 내용을 너펑(AI)가 대신 읽어 줍니다(Claude 또는 Gemini 키를 넣은 학교). 읽은 결과는 넣기 전에 견적서와 맞춰 보세요. <b>✨ 너펑(AI)로 읽기</b> 버튼이 보이는 학교(관리자가 Gemini 키를 넣은 경우)는 쇼핑몰 장바구니 화면의 글을 복사해 붙여 넣거나 화면 캡처를 붙여 넣기(Ctrl+V)만 해도 품목을 읽어 줍니다. 읽은 결과는 확인 후 넣습니다.</li>
-        <li><b>에듀파인으로 보내기 (확장 프로그램)</b>: 크롬 확장 프로그램 "너펑 에듀파인 도우미"를 설치한 PC에서는 제목, 개요, 품목을 에듀파인 품의등록 화면에 자동으로 채울 수 있습니다. 여기서 버튼을 누른 뒤, 에듀파인 품의등록 화면에서 예산 줄과 물품, 용역 구분을 고르고 확장 아이콘 → 확인하고 채우기를 누릅니다. 저장과 결재는 직접 합니다. 확장 프로그램이 없으면 지금처럼 복사와 업로드 양식을 쓰면 됩니다.</li>
+        <li><b>에듀파인으로 보내기 (확장 프로그램)</b>: 크롬 확장 프로그램 "너펑 에듀파인 도우미"를 설치한 PC에서는 제목, 개요, 품목을 에듀파인 품의등록 화면에 자동으로 채울 수 있습니다. 여기서 버튼을 누른 뒤, 에듀파인 품의등록 화면에서 예산 줄과 물품, 용역 구분을 고르고 확장 아이콘 → 확인하고 채우기를 누릅니다. 저장과 결재는 직접 합니다. 확장 프로그램이 없는 PC에서 버튼을 누르면 내려받는 곳과 설치 방법이 창으로 나옵니다.</li>
         <li><b>③ 저장하고 에듀파인에 옮기기</b>: 화면 아래에 항상 떠 있는 <b>저장</b>을 누른 뒤, <b>에듀파인 업로드 양식 받기</b> 버튼으로 xlsx를 내려받아 에듀파인 품의의 품목 업로드에 넣으면 물품이 한 번에 등록됩니다.</li>
         <li>에듀파인에 기안을 올렸으면 <b>기안 완료</b>에 체크하고 <b>저장</b>. 이때부터 사용액과 잔액에 반영됩니다.</li>
       </ol>
@@ -1040,6 +1040,24 @@
   <div class="hint" id="ogInfo"></div>
   <div style="overflow-x:auto;max-height:55vh;overflow-y:auto"><table class="list" id="ogTable" style="font-size:13px"><thead></thead><tbody></tbody></table></div>
   <div class="actions"><button class="btn" onclick="ogXlsx()">⬇ 엑셀로 받기</button><button class="btn primary" onclick="$('ogModal').classList.remove('on')">닫기</button></div>
+</div></div>
+
+<!-- 에듀파인 확장 프로그램 설치 안내 -->
+<div class="modal-bg" id="extModal"><div class="modal" style="max-width:640px">
+  <h3>너펑 에듀파인 도우미를 설치하세요</h3>
+  <div class="hint" style="font-size:14px;color:var(--ink-2)">이 PC의 크롬에 확장 프로그램이 없어서 에듀파인으로 바로 보내지 못했습니다. 한 번만 설치하면 다음부터는 버튼 한 번으로 품의등록 화면에 제목, 개요, 품목이 채워집니다. 저장과 결재는 직접 합니다.</div>
+  <div style="margin:12px 0"><a class="btn primary" id="extDown" style="text-decoration:none;display:inline-block" href="https://nupung-ux.github.io/yesan-demo/nupung-edufine.zip" download>⬇ 확장 프로그램 받기 (nupung-edufine.zip)</a></div>
+  <ol style="margin:0;padding-left:20px;display:grid;gap:6px;font-size:14.5px">
+    <li>받은 <b>nupung-edufine.zip</b>의 압축을 풀고, 안의 <b>nupung-edufine</b> 폴더를 문서 폴더처럼 지워지지 않을 곳에 둡니다.</li>
+    <li>크롬 주소창에 <b>chrome://extensions</b> 를 입력합니다. <button class="btn small" type="button" onclick="copyText('chrome://extensions','주소')">주소 복사</button></li>
+    <li>오른쪽 위 <b>개발자 모드</b>를 켭니다.</li>
+    <li><b>압축해제된 확장 프로그램을 로드합니다</b>를 누르고 1번의 nupung-edufine 폴더를 고릅니다. manifest.json 파일이 바로 들어 있는 폴더여야 합니다.</li>
+    <li>주소창 오른쪽 퍼즐 모양을 눌러 <b>너펑 에듀파인 도우미</b> 옆의 핀을 눌러 고정합니다.</li>
+    <li>이 화면으로 돌아와 아래 <b>설치했어요, 다시 보내기</b>를 누릅니다.</li>
+  </ol>
+  <div class="hint" style="margin-top:10px">개발자 모드 스위치가 눌리지 않으면 학교에서 막아 둔 것이라 설치할 수 없습니다. 그럴 때는 지금처럼 제목 복사, 개요 복사, 업로드 양식을 쓰세요. 엣지는 edge://extensions, 웨일은 whale://extensions 입니다.</div>
+  <div class="hint" id="extMsg" style="margin-top:6px"></div>
+  <div class="actions"><button class="btn" onclick="$('extModal').classList.remove('on')">닫기</button><button class="btn primary" onclick="extRetry()">설치했어요, 다시 보내기</button></div>
 </div></div>
 
 <!-- 견적서 미리보기 모달 -->
@@ -2988,11 +3006,24 @@ async function edufineSend(items, title, summary){
   const got = await new Promise(res => { const id = String(Date.now()) + Math.random().toString(36).slice(2);
     const on = e => { if(e.source===window && e.data && e.data.__nupungEdufine==='ack' && e.data.id===id){ window.removeEventListener('message', on); res(true); } };
     window.addEventListener('message', on); window.postMessage({ __nupungEdufine:'send', id, text }, location.origin);
-    setTimeout(() => { window.removeEventListener('message', on); res(false); }, 900); });
+    setTimeout(() => { window.removeEventListener('message', on); res(false); }, extInstalled() ? 2500 : 700); });
   const tail = skipped>0 ? ` 내용, 수량, 단가가 빠진 ${skipped}줄은 보내지 않았습니다.` : '';
-  if(got) toast(`확장 프로그램으로 보냈습니다 (품목 ${list.length}개). 에듀파인 품의등록 화면에서 확장 아이콘을 눌러 채우세요.` + tail);
-  else if(copied) toast(`복사했습니다 (품목 ${list.length}개). 에듀파인 품의등록 화면에서 확장 아이콘 → [클립보드에서 가져오기]를 누르세요. 확장 프로그램이 없으면 먼저 설치해야 합니다.` + tail);
-  else toast('확장 프로그램을 찾지 못했고 복사도 하지 못했습니다. 너펑 에듀파인 도우미를 설치한 뒤 이 화면을 새로 고쳐 주세요', true);
+  if(got){ $('extModal').classList.remove('on'); toast(`확장 프로그램으로 보냈습니다 (품목 ${list.length}개). 에듀파인 품의등록 화면에서 확장 아이콘을 눌러 채우세요.` + tail); return true; }
+  // 확장 프로그램이 없다: 설치 방법을 띄운다 (자료는 복사해 두었으므로 설치 뒤 확장 창의 [클립보드에서 가져오기]로도 넣을 수 있다)
+  edufineLast = { items, title, summary };
+  $('extMsg').style.color = '';
+  $('extMsg').textContent = copied ? `품의(품목 ${list.length}개)는 복사해 두었습니다.` + tail : '';
+  $('extModal').classList.add('on');
+  return false;
+}
+let edufineLast = null;
+/** 확장 프로그램이 이 화면에 연결되어 있는지 (설치 직후에는 화면을 새로 고쳐야 연결된다) */
+function extInstalled(){ return !!document.documentElement.getAttribute('data-nupung-edufine'); }
+async function extRetry(){
+  if(!edufineLast) return $('extModal').classList.remove('on');
+  const ok = await edufineSend(edufineLast.items, edufineLast.title, edufineLast.summary);
+  if(!ok){ const m=$('extMsg'); m.style.color='var(--danger)';
+    m.innerHTML = '아직 확장 프로그램이 연결되지 않았습니다. 설치한 뒤에는 이 화면을 한 번 새로 고쳐야 합니다. 품의를 저장했는지 확인하고 <b>F5</b>를 누른 다음 다시 [에듀파인으로 보내기]를 누르세요. 새로 고치지 않으려면 에듀파인 품의등록 화면에서 확장 아이콘 → [클립보드에서 가져오기]를 눌러도 됩니다.'; }
 }
 function sendEdufine(){ return edufineSend(itemsFilled(), titleValue(), $('gBody').value); }
 function cgSendEdufine(){ if(!CG) return; return edufineSend(cItems(CG), $('cgTitle').value, $('cgBody').value); }
