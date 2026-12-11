@@ -52,7 +52,47 @@
   .side .cur{background:var(--navy-tint);border-radius:var(--r);padding:8px 10px;font-size:13px;margin-bottom:18px;color:var(--navy);font-weight:600}
   .side .adminlink{border:0;background:none;color:var(--ink-3);text-decoration:underline;cursor:pointer;padding:0;font-size:13px}
   .wrap{flex:1;min-width:0;padding:24px 28px 80px}
-  @media(max-width:860px){.layout{display:block}.side{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line)}}
+  /* 왼쪽 메뉴: 어두운 남색 */
+  .side{background:#18243f;color:#c6d0e3;border-right:0;padding:18px 14px 16px;display:flex;flex-direction:column}
+  .side .side-cap{font-size:11.5px;letter-spacing:.06em;color:#7f8db0;margin:0 6px 6px}
+  .side .cur{background:#23335a;border:1px solid #34477a;color:#fff;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px;font-weight:600;transition:background .15s}
+  .side .cur:hover{background:#2b3d6b}
+  .side .cur.on{background:#3a6fd8;border-color:#3a6fd8}
+  .side h4{display:flex;align-items:center;gap:7px;color:#8f9dbd;font-size:12.5px;margin:0 6px 7px}
+  .side h4 .ic{width:15px;height:15px}
+  .side .blk{margin:10px 0 4px;padding:10px 10px 8px;border-radius:10px;background:#1d2b4a}
+  .side select{background:#273860;border-color:#3a4c7c;color:#eef2fa;margin-bottom:6px}
+  .side select option{background:#fff;color:#1c2230}
+  .side .sub{color:#a3afc8}
+  .side .sub a{color:#9fc1ff}
+  .side input[type=checkbox]{accent-color:#5b8cf0}
+  .side .navi{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:#c6d0e3;padding:9px 10px;border-radius:9px;cursor:pointer;font-size:14.5px;text-align:left;text-decoration:none;margin:1px 0}
+  .side .navi:hover{background:#25355c;color:#fff}
+  .side .navi.on{background:#3a6fd8;color:#fff;font-weight:600}
+  .side .navi .ic{width:19px;height:19px;flex:none}
+  .side .navi em{margin-left:auto;font-style:normal;font-size:11px;background:#e8792f;color:#fff;border-radius:999px;padding:1px 7px}
+  .side .navi.on em{background:#fff;color:#3a6fd8}
+  .side .side-bottom{margin-top:auto;padding-top:10px;border-top:1px solid #2b3a60}
+  .side .adminlink{text-decoration:none;font-size:14.5px;padding:9px 10px;color:#c6d0e3}
+  .side .adminlink:hover{color:#fff}
+  @media(max-width:860px){.layout{display:block}.side{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line)}.side .side-bottom{margin-top:10px}}
+  /* 품의 작성기 (단건) */
+  #sc-quick .qk-hd{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+  #sc-quick .qk-hd p{margin:4px 0 0;color:var(--ink-2);font-size:14px}
+  #qkWrap{counter-reset:ustep}
+  #qkWrap .steph .num::before{content:counter(ustep)}
+  #qkTable td.amt{font-weight:600;padding-right:8px}
+  #qkTable td.x button{border:0;background:none;color:var(--ink-3);cursor:pointer;font-size:15px;padding:4px 6px}
+  #qkTable td.x button:hover{color:var(--danger)}
+  #qkVend{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:13.5px;color:var(--ink-2)}
+  #qkVend span{background:var(--line-2);border-radius:999px;padding:3px 10px}
+  .qk-ph{border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:10px}
+  .qk-ph .head{display:flex;gap:8px;margin-bottom:6px;align-items:center}
+  .qk-ph .head input{flex:1;width:auto;padding:6px 10px;font-weight:600}
+  .qk-ph .head button{white-space:nowrap}
+  .qk-ph textarea{width:100%;min-height:140px;font-family:inherit}
+  .qk-phbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px}
+  .qk-phbar button{border:1px solid var(--line);background:#f4f6fa;border-radius:999px;padding:2px 9px;cursor:pointer;font-size:12.5px}
   .screen{display:none}.screen.on{display:block}
 
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
@@ -306,6 +346,7 @@
     <button data-h="grade" onclick="helpTab('grade')">학년부장</button>
     <button data-h="manager" onclick="helpTab('manager')">예산배정 담당자</button>
     <button data-h="edufine" onclick="helpTab('edufine')">에듀파인 반영</button>
+    <button data-h="quick" onclick="helpTab('quick')">품의 작성기</button>
     <button data-h="admin" onclick="helpTab('admin')">관리자</button>
     <button data-h="faq" onclick="helpTab('faq')">자주 묻는 것</button>
   </div>
@@ -466,6 +507,17 @@
       </ul>
     </section>
 
+    <section data-h="quick">
+      <h3>품의 작성기 (단건)</h3>
+      <p>배부된 예산과 상관없이 품의 하나만 빨리 만들 때 씁니다. 왼쪽 메뉴 아래쪽 <b>품의 작성기</b>를 누르면 역할을 고르지 않아도 바로 열립니다.</p>
+      <ol>
+        <li><b>품목</b>: 직접 입력하거나 엑셀에서 복사해 붙여 넣습니다. 견적서 파일(지마켓, 아이스크림몰, 학교장터 등)은 끌어다 놓거나 [견적서 가져오기]로 읽습니다. 목록에 없는 견적서나 장바구니 화면은 <b>✨ 너펑(AI)로 읽기</b>를 씁니다.</li>
+        <li><b>제목과 개요</b>: 문구 종류와 용도를 고르면 개요가 자동으로 만들어집니다. 자주 쓰는 제목은 [☆ 제목 저장]으로, 문구는 [문구 관리]에서 고치거나 추가합니다.</li>
+        <li><b>에듀파인에 옮기기</b>: 제목, 개요를 복사해 붙이고, 품목은 업로드 양식으로 올리거나 확장 프로그램으로 보냅니다.</li>
+      </ol>
+      <p class="tip">쓰던 내용은 이 컴퓨터의 브라우저에만 저장됩니다. 다른 컴퓨터에서는 보이지 않고, 예산 사용액에도 반영되지 않습니다. 배부받은 예산을 쓰는 품의는 예산 사용자 화면에서 만드세요.</p>
+    </section>
+
     <section data-h="faq">
       <h3>자주 묻는 것</h3>
       <h4>접속하면 바로 어떤 반 화면이 열려요. 바꾸고 싶어요.</h4>
@@ -491,25 +543,93 @@
 
 <div class="layout">
 <aside class="side" id="sideBar">
-  <button class="btn" style="margin-bottom:12px" onclick="helpOpen()">📖 사용 설명서</button>
+  <div class="side-cap">지금 보는 화면</div>
   <div class="cur" id="sideCur" style="cursor:pointer" title="클릭하면 이 역할 화면으로 돌아갑니다" onclick="resumeRole()">역할을 선택하세요</div>
+  <button class="navi" id="navHome" onclick="goHome()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>처음 화면</span></button>
   <div class="blk">
-    <h4>예산 사용자</h4>
+    <h4><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>예산 사용자</h4>
     <select id="selUser" onchange="if(this.value) userGo()"><option value="">학년·전담 선택</option></select>
     <label class="sub" style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="remMe" checked> 이 컴퓨터에 내 학급 기억</label>
-    <div class="sub" id="remInfo" style="display:none;color:var(--ink-2)"></div>
+    <div class="sub" id="remInfo" style="display:none"></div>
     <div class="sub" id="userHint"></div>
   </div>
   <div class="blk">
-    <h4>예산배정 담당자</h4>
+    <h4><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>예산배정 담당자</h4>
     <select id="selManager" onchange="if(this.value) managerGo()"><option value="">담당자 선택</option></select>
     <div class="sub"><a href="#" onclick="openRegister();return false">처음이라면 담당자 등록하기</a></div>
   </div>
-  <div class="blk"><button class="adminlink" onclick="openAdmin()">관리자</button></div>
+  <div class="side-bottom">
+    <div class="side-cap">따로 쓰는 도구</div>
+    <button class="navi" id="navQuick" onclick="goQuick()" title="배부된 예산과 상관없이 품의 하나를 바로 만듭니다"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg><span>품의 작성기</span><em>단건</em></button>
+    <button class="navi" onclick="helpOpen()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7"/></svg><span>사용 설명서</span></button>
+    <button class="navi adminlink" id="navAdmin" onclick="openAdmin()" title="관리자"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>관리자</span></button>
+  </div>
 </aside>
 <div class="wrap">
 
   <!-- ───────── 처음 설정 (아직 학교 자료가 없을 때 한 번) ───────── -->
+  <!-- ───────── 품의 작성기 (단건, 배부 예산과 상관없이) ───────── -->
+  <section class="screen" id="sc-quick">
+    <div class="qk-hd">
+      <div><h1>품의 작성기</h1><p>배부된 예산과 상관없이 품의 하나를 바로 만듭니다. 쓰던 내용은 이 컴퓨터의 브라우저에만 저장되고, 예산 사용액에는 들어가지 않습니다.</p></div>
+      <button class="btn" style="margin-left:auto" onclick="qkReset()">새로 시작</button>
+    </div>
+    <div id="qkWrap">
+      <div class="stepbox dropz" id="qkDrop" data-drop="견적서 파일을 여기에 놓으세요">
+        <div class="steph"><span class="num"></span><h3>품목</h3><span class="r">Enter 입력 시 다음 행 추가, 엑셀 복사 붙여넣기 가능, 견적서 파일 끌어다 놓기 가능</span></div>
+        <div style="overflow-x:auto"><table class="edit" id="qkTable"><thead><tr>
+          <th style="width:30px"><input type="checkbox" onchange="qkSelAll(this.checked)" title="전체 선택"></th><th>내용 <span style="color:var(--danger)">*</span></th><th style="width:15%">규격</th><th style="width:7%">단위</th><th style="width:8%">수량</th><th style="width:11%">예상단가</th><th style="width:11%;text-align:right">합계</th><th style="width:13%">구매처</th><th style="width:34px"></th>
+        </tr></thead><tbody></tbody><tfoot><tr class="tot-row"><td colspan="6" style="text-align:right">품목 합계</td><td class="num amt" id="qkTotal">0</td><td colspan="2"></td></tr></tfoot></table></div>
+        <datalist id="qkVendList"></datalist>
+        <div id="qkVend"></div>
+        <div class="toolrow">
+          <button class="btn" onclick="qkAddRow()">＋ 행 추가</button>
+          <button class="btn" onclick="$('qkFile').click()" title="지마켓 · 아이스크림몰 · 학교장터 · 아람과학사 · 이마트몰 · YES24 · 키드키즈몰 · 에듀파인 품목내역 양식">견적서 가져오기</button>
+          <input type="file" id="qkFile" accept=".xls,.xlsx,.htm,.html,.pdf" multiple style="display:none" onchange="quoteFilePicked(this)">
+          <button class="btn ai aiOnly" onclick="aiOpen('items')" title="장바구니 화면의 글을 복사해 붙여 넣거나 캡처 그림을 넣으면 너펑(AI)가 품목을 읽어 줍니다">✨ 너펑(AI)로 읽기 (장바구니 글, 캡처)</button>
+          <span class="rare">
+            <button class="btn text" onclick="qkDelete('sel')" title="왼쪽 체크 칸에 표시한 줄을 지웁니다">선택 삭제</button>
+            <button class="btn text danger" onclick="qkDelete('all')">전체 삭제</button></span>
+        </div>
+      </div>
+
+      <div class="stepbox">
+        <div class="steph"><span class="num"></span><h3>제목과 개요</h3></div>
+        <label class="f" style="font-weight:700;font-size:15px;color:var(--ink)">품의 제목 <span style="color:var(--danger)">*</span></label>
+        <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">
+          <select id="qkTitleSel" style="min-width:170px;width:20%" title="저장해 둔 제목 — 고르면 오른쪽 제목 칸에 채워집니다" onchange="qkTitlePick()"></select>
+          <input type="text" id="qkTitle" style="flex:1;min-width:240px" placeholder="예: 2026학년도 과학 실험 물품 구입" oninput="qkSave()">
+          <button class="btn" onclick="qkTitleSave()" title="지금 제목을 자주 쓰는 제목으로 저장합니다. {용도}를 넣어 두면 용도 칸 내용으로 바뀝니다">☆ 제목 저장</button>
+          <button class="btn text danger" onclick="qkTitleDel()" title="왼쪽에서 고른 저장 제목을 지웁니다">삭제</button>
+          <button class="btn soft" onclick="copyText($('qkTitle').value,'품의 제목')">제목 복사</button>
+        </div>
+        <label class="f" style="font-weight:700;font-size:15px;color:var(--ink);margin-top:16px">품의 개요 <span class="hint" style="margin:0;display:inline;font-weight:400">품목을 넣으면 내용이 자동으로 들어갑니다</span></label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:8px">
+          <span><label class="f">문구 종류</label><span style="display:flex;gap:6px"><select id="qkPhrase" style="min-width:150px" onchange="qkGen(true)"></select><button class="btn text" onclick="qkPhOpen()">문구 관리</button></span></span>
+          <span><label class="f">용도</label><input type="text" id="qkUse" style="width:200px" placeholder="예: 과학 실험" title="문구와 제목의 {용도} 자리에 들어갑니다" oninput="qkGen()"></span>
+          <button class="btn text" onclick="qkGen(true)" title="직접 고친 내용을 버리고 품목과 용도에 맞춰 개요를 다시 만듭니다">↻ 개요 다시 만들기</button>
+          <span style="margin-left:auto"><button class="btn soft" onclick="copyText($('qkBody').value,'품의 개요')">개요 복사</button></span>
+        </div>
+        <textarea id="qkBody" style="min-height:170px;font-family:inherit" oninput="qkSave()"></textarea>
+        <div class="hint">직접 고쳐도 됩니다. 고친 뒤에는 품목을 바꿔도 덮어쓰지 않습니다.</div>
+      </div>
+
+      <div class="stepbox">
+        <div class="steph"><span class="num"></span><h3>에듀파인에 옮기기</h3></div>
+        <ul class="todo">
+          <li><b>1</b><span>에듀파인 품의등록 화면에 <b>제목 복사</b>, <b>개요 복사</b>로 붙여 넣기</span></li>
+          <li><b>2</b><span>품목은 <b>에듀파인 업로드 양식</b>을 받아 올리거나, 확장 프로그램이 있으면 <b>에듀파인으로 보내기</b></span></li>
+        </ul>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px">
+          <button class="btn soft" onclick="xlsxItems(qkFilled(), $('qkTitle').value.trim())">⬇ 에듀파인 업로드 양식 받기</button>
+          <button class="btn soft" onclick="edufineSend(qkFilled(), $('qkTitle').value, $('qkBody').value)" title="크롬 확장 프로그램 「너펑 에듀파인 도우미」로 제목, 개요, 품목을 넘깁니다">➜ 에듀파인으로 보내기</button>
+          <button class="btn text" onclick="xlsxItemsFull(qkFilled(), $('qkTitle').value.trim())" title="구매처와 합계까지 들어간 전체 내역 (보관, 구매용)">⬇ 품목 내역 받기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 품의 작성기 문구 관리 ───────── -->
   <section class="screen" id="sc-setup">
     <div class="panel" style="max-width:560px">
       <h2>교육활동 예산 관리 — 처음 설정</h2>
@@ -1073,6 +1193,16 @@
 </div></div>
 
 <!-- 너펑(AI) 읽기 모달 (품목 / 예산 공용) -->
+<div class="modal-bg" id="qkPhModal"><div class="modal" style="max-width:760px;max-height:90vh;overflow:auto">
+  <h3>품의 작성기 문구 관리</h3>
+  <div class="hint" style="margin:0 0 8px">이 컴퓨터의 품의 작성기에서만 쓰는 문구입니다. 자리 표시를 넣으면 품목과 용도에 맞춰 바뀝니다.</div>
+  <div class="qk-phbar" id="qkPhBar"></div>
+  <div id="qkPhList"></div>
+  <div class="actions" style="justify-content:space-between;margin-top:14px">
+    <span style="display:flex;gap:6px"><button class="btn" onclick="qkPhAdd()">＋ 문구 추가</button><button class="btn text" onclick="qkPhRestore()">기본 문구 다시 넣기</button></span>
+    <span style="display:flex;gap:6px"><button class="btn" onclick="$('qkPhModal').classList.remove('on')">취소</button><button class="btn primary" onclick="qkPhSave()">저장</button></span>
+  </div>
+</div></div>
 <div class="modal-bg" id="aiModal"><div class="modal" style="max-width:900px">
   <h3 id="aimTitle">✨ 너펑(AI)로 읽기</h3>
   <div class="hint" id="aimHint"></div>
@@ -2100,17 +2230,25 @@ function yearUrl(y){ const u=shareUrl(); return u + (u.indexOf('?')>=0 ? '&' : '
 let lastScreen=null;
 function goHome(){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
-  $('sc-role').classList.add('on'); window.scrollTo(0,0);
+  $('sc-role').classList.add('on'); window.scrollTo(0,0); navMark();
   $('homeBack').style.display = lastScreen ? 'block' : 'none';
 }
-function resumeRole(){ if(!lastScreen) return; document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on')); $('sc-'+lastScreen).classList.add('on'); window.scrollTo(0,0); }
+function resumeRole(){ if(!lastScreen) return; document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on')); $('sc-'+lastScreen).classList.add('on'); window.scrollTo(0,0); navMark(); }
 function go(name){
   if(name==='role') sessClear();
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
   $('sc-'+name).classList.add('on');
   $('hdCrumb').innerHTML = '';
   if(name==='role') $('sideCur').textContent='역할을 선택하세요'; else lastScreen=name;
-  window.scrollTo(0,0);
+  window.scrollTo(0,0); navMark();
+}
+/** 왼쪽 메뉴에서 지금 화면에 해당하는 항목을 파랗게 표시 */
+function navMark(){
+  const on = (document.querySelector('.screen.on')||{}).id || '';
+  $('navHome').classList.toggle('on', on==='sc-role');
+  $('navQuick').classList.toggle('on', on==='sc-quick');
+  $('navAdmin').classList.toggle('on', on==='sc-admin');
+  $('sideCur').classList.toggle('on', on==='sc-user' || on==='sc-manager');
 }
 function tab(btn){
   const id = btn.dataset.tab;
@@ -3371,6 +3509,7 @@ function applyQuote(){
   const cls = iMode==='class'?uCls:0;
   const add=qDraft.filter(q=>q.선택).map(q=>({내용:q.내용,규격:q.규격,단위:q.단위,수량:q.수량,예상단가:q.예상단가,구매처:q.구매처,출처:q.출처,반:cls}));
   if($('qmShip').checked && qShip) add.push({내용:'배송비',규격:'',단위:'건',수량:1,예상단가:qShip,구매처:add[0]?add[0].구매처:'',출처:add[0]?add[0].출처:'직접',반:cls});
+  if(qkOn()){ qkAddItems(add, $('qmReplace').checked); $('qModal').classList.remove('on'); toast(`${add.length}건을 품목에 넣었습니다`); quoteNext(); return; }
   if($('qmReplace').checked) iDraft=add; else iDraft=itemsFilled().concat(add);
   if(!iDraft.length) iDraft.push({반:cls});
   renderItems(); $('qModal').classList.remove('on'); toast(`${add.length}건을 품목에 넣었습니다. 저장을 눌러야 반영됩니다.`);
@@ -3412,6 +3551,181 @@ function makeDrop(el, cb){
   el.addEventListener('drop', e=>{ e.preventDefault(); depth=0; el.classList.remove('over'); const fs=e.dataTransfer.files; if(fs&&fs.length) cb(fs); });
 }
 makeDrop($('iDrop'), fs=>quoteFilePicked({files:fs}));
+// ───────── 품의 작성기 (단건) ─────────
+// 배부 예산과 상관없이 품의 하나를 만든다. 저장은 이 브라우저(localStorage)에만, 예산 사용액에는 반영하지 않는다.
+const QK_DEFAULT_PHRASES = [
+  { 이름:'물품', 본문템플릿:'{용도} 관련 물품을 아래와 같이 구입하고자 합니다.\n1. 내역 : {산출내역}\n2. 소요예산 : {소요예산}\n\n붙임 견적서 1부. 끝.' },
+  { 이름:'물품 (품목 전체)', 본문템플릿:'{용도} 관련 물품을 아래와 같이 구입하고자 합니다.\n1. 내역\n{품목표}\n2. 소요예산 : {소요예산}\n3. 구매처 : {구매처}\n\n붙임 견적서 1부. 끝.' },
+  { 이름:'업추비', 본문템플릿:'{용도} 관련 협의회를 아래와 같이 실시하고자 합니다.\n1. 일시:\n2. 장소:\n3. 협의사항:\n4. 참석자:\n5. 소요예산: {소요예산}\n6. 산출내역: {단가}원 × {인원}명. 끝.' },
+];
+const QK_PH = [
+  ['{용도}','용도 칸에 쓴 말 → 예: 과학 실험'], ['{소요예산}','품목 합계 → 예: 45,760원'],
+  ['{산출내역}','첫 품목 외 N건 → 예: 동화책 외 3건'], ['{품목표}','품목 전체를 줄마다 → 내용(규격) 수량 × 단가 = 금액'],
+  ['{구매처}','구매처 목록 → 예: 지마켓, 아람과학사'], ['{단가}','첫 품목의 예상단가'], ['{인원}','첫 품목의 수량'],
+];
+const qkStore = {
+  key: k => 'nupung_quick_' + k,
+  get(k, d){ try{ const v = localStorage.getItem(this.key(k)); return v===null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(this.key(k), JSON.stringify(v)); return true; }catch(e){ return false; } },
+};
+let QK = null, qkPhDraft = [], qkPhLast = null;
+const qkOn = () => !!$('sc-quick') && $('sc-quick').classList.contains('on');
+const qkNum = v => Number(String(v??'').replace(/[^0-9.]/g,'')) || 0;
+function qkFilled(){ return QK ? QK.items.filter(it => it.내용 || it.수량 || it.예상단가) : []; }
+function qkPhrases(){ return QK.phrases && QK.phrases.length ? QK.phrases : QK_DEFAULT_PHRASES; }
+function qkLoad(){
+  if(QK) return;
+  const d = qkStore.get('draft', null) || {};
+  QK = { items: Array.isArray(d.items) && d.items.length ? d.items : [{}], phrases: qkStore.get('phrases', null), titles: qkStore.get('titles', []) };
+  $('qkTitle').value = d.title || ''; $('qkUse').value = d.use || ''; $('qkBody').value = d.body || ''; $('qkBody')._auto = d.auto ? d.body : null;
+  qkRenderPhrases(d.phrase); qkRenderTitles();
+  const tb = $('qkTable').tBodies[0];
+  tb.addEventListener('input', qkCellInput); tb.addEventListener('keydown', qkCellKey); tb.addEventListener('paste', qkCellPaste);
+  tb.addEventListener('focusout', e => { const k = e.target.dataset && e.target.dataset.k; if(k==='수량'||k==='예상단가'){ const v = qkNum(e.target.value); e.target.value = v ? won(v) : ''; } });
+}
+function qkSave(){
+  if(!QK) return;
+  const b = $('qkBody');
+  qkStore.set('draft', { items: qkFilled(), title: $('qkTitle').value, use: $('qkUse').value, phrase: $('qkPhrase').value, body: b.value, auto: b._auto === b.value });
+}
+function goQuick(){
+  document.querySelectorAll('.screen').forEach(x => x.classList.remove('on'));
+  $('sc-quick').classList.add('on'); $('hdCrumb').innerHTML = '';
+  qkLoad(); qkRender(); if(!$('qkBody').value) qkGen(true);
+  if(typeof aiToggleButtons === 'function') aiToggleButtons();
+  window.scrollTo(0,0); navMark();
+}
+function qkReset(){
+  if(qkFilled().length || $('qkTitle').value || $('qkBody').value){ if(!confirm('지금 쓰던 품목, 제목, 개요를 모두 지우고 새로 시작할까요? (저장해 둔 제목과 문구는 남습니다)')) return; }
+  QK.items = [{}]; $('qkTitle').value = ''; $('qkUse').value = ''; $('qkBody').value = ''; $('qkBody')._auto = null;
+  qkRender(); qkGen(true); toast('새로 시작합니다');
+}
+function qkRowHtml(it, i){
+  const v = k => esc(it[k] ?? ''), n = k => it[k] ? won(it[k]) : '';
+  return `<tr data-i="${i}"><td><input type="checkbox" class="qkSel"></td>
+    <td><input data-k="내용" value="${v('내용')}" placeholder="품목 이름"></td><td><input data-k="규격" value="${v('규격')}"></td>
+    <td><input data-k="단위" value="${v('단위')}" placeholder="개"></td>
+    <td class="num"><input data-k="수량" inputmode="numeric" value="${n('수량')}"></td><td class="num"><input data-k="예상단가" inputmode="numeric" value="${n('예상단가')}"></td>
+    <td class="num amt" data-sum>${won((Number(it.수량)||0)*(Number(it.예상단가)||0))}</td>
+    <td><input data-k="구매처" list="qkVendList" value="${v('구매처')}"></td>
+    <td class="x"><button type="button" title="이 줄 지우기" onclick="qkDelRow(${i})">✕</button></td></tr>`;
+}
+function qkRender(){
+  $('qkTable').tBodies[0].innerHTML = QK.items.map(qkRowHtml).join('');
+  qkTotals();
+}
+function qkTotals(){
+  const items = qkFilled();
+  $('qkTotal').textContent = won(items.reduce((t,it) => t + (Number(it.수량)||0)*(Number(it.예상단가)||0), 0));
+  const by = {}; items.forEach(it => { const k = String(it.구매처||'').trim(); if(!k) return; by[k] = (by[k]||0) + (Number(it.수량)||0)*(Number(it.예상단가)||0); });
+  const ks = Object.keys(by);
+  $('qkVend').innerHTML = ks.length > 1 ? '구매처별 합계 ' + ks.map(k => `<span>${esc(k)} ${won(by[k])}원</span>`).join('') : '';
+  const base = ['지마켓','아이스크림몰','학교장터','쿠팡'];
+  $('qkVendList').innerHTML = [...new Set([...base, ...ks])].map(x => `<option value="${esc(x)}">`).join('');
+}
+function qkCellInput(e){
+  const k = e.target.dataset.k; if(!k) return;
+  const tr = e.target.closest('tr'), i = Number(tr.dataset.i), it = QK.items[i];
+  it[k] = (k==='수량'||k==='예상단가') ? qkNum(e.target.value) : e.target.value;
+  tr.querySelector('[data-sum]').textContent = won((Number(it.수량)||0)*(Number(it.예상단가)||0));
+  qkTotals(); qkGen();
+}
+function qkCellKey(e){
+  if(e.key !== 'Enter' || e.isComposing || !e.target.dataset.k) return;
+  e.preventDefault();
+  const i = Number(e.target.closest('tr').dataset.i), k = e.target.dataset.k;
+  if(i === QK.items.length-1) qkAddRow(k, true);
+  else { const nx = $('qkTable').tBodies[0].querySelector(`tr[data-i="${i+1}"] [data-k="${k}"]`); if(nx) nx.focus(); }
+}
+/** 엑셀에서 여러 칸을 복사해 붙이면 내용, 규격, 단위, 수량, 예상단가 순서로 채운다 */
+function qkCellPaste(e){
+  const t = (e.clipboardData||window.clipboardData).getData('text'); if(!t || !/[\t\n]/.test(t.trim())) return;
+  e.preventDefault();
+  const COLS = ['내용','규격','단위','수량','예상단가','구매처'];
+  let i = Number(e.target.closest('tr').dataset.i); const c0 = Math.max(0, COLS.indexOf(e.target.dataset.k));
+  const rows = t.replace(/\r/g,'').split('\n').filter(r => r.trim());
+  rows.forEach(r => { if(!QK.items[i]) QK.items[i] = {};
+    r.split('\t').forEach((v,j) => { const k = COLS[c0+j]; if(!k) return; QK.items[i][k] = (k==='수량'||k==='예상단가') ? qkNum(v) : v.trim(); });
+    i++; });
+  qkRender(); qkGen(); toast(`${rows.length}줄을 붙여 넣었습니다`);
+}
+function qkAddRow(focusKey, focus){
+  QK.items.push({}); qkRender(); qkSave();
+  const tr = $('qkTable').tBodies[0].lastElementChild; if(tr) tr.querySelector(`[data-k="${typeof focusKey==='string'?focusKey:'내용'}"]`).focus();
+}
+function qkDelRow(i){ QK.items.splice(i,1); if(!QK.items.length) QK.items.push({}); qkRender(); qkGen(); }
+function qkSelAll(on){ document.querySelectorAll('#qkTable .qkSel').forEach(c => c.checked = on); }
+function qkDelete(how){
+  if(how==='all'){ if(!qkFilled().length) return; if(!confirm('품목을 모두 지울까요?')) return; QK.items = [{}]; }
+  else { const sel = [...document.querySelectorAll('#qkTable .qkSel')].map((c,i) => c.checked ? i : -1).filter(i => i>=0);
+    if(!sel.length) return toast('지울 줄을 왼쪽 체크 칸에서 고르세요', true);
+    QK.items = QK.items.filter((_,i) => !sel.includes(i)); if(!QK.items.length) QK.items.push({}); }
+  qkRender(); qkGen();
+}
+function qkAddItems(add, replace){
+  qkLoad();
+  const clean = add.map(x => ({ 내용:x.내용||'', 규격:x.규격||'', 단위:x.단위||'', 수량:Number(x.수량)||0, 예상단가:Number(x.예상단가)||0, 구매처:x.구매처||'' }));
+  QK.items = replace ? clean : qkFilled().concat(clean); if(!QK.items.length) QK.items.push({});
+  qkRender(); qkGen();
+}
+function qkSubst(t){
+  const items = qkFilled(), first = items[0] || {};
+  const total = items.reduce((s,it) => s + (Number(it.수량)||0)*(Number(it.예상단가)||0), 0);
+  const 산출 = first.내용 ? (items.length>1 ? `${first.내용} 외 ${items.length-1}건` : first.내용) : '';
+  const 표 = items.map((it,i) => `${i+1}) ${it.내용||''}${it.규격?`(${it.규격})`:''} ${it.수량||0}${it.단위||'개'} × ${won(it.예상단가)}원 = ${won((Number(it.수량)||0)*(Number(it.예상단가)||0))}원`).join('\n');
+  const sups = [...new Set(items.map(it => String(it.구매처||'').trim()).filter(Boolean))].join(', ');
+  return String(t).replace(/\{용도\}/g, $('qkUse').value.trim()).replace(/\{소요예산\}/g, won(total)+'원').replace(/\{산출내역\}/g, 산출)
+    .replace(/\{품목표\}/g, 표).replace(/\{구매처\}/g, sups).replace(/\{단가\}/g, won(first.예상단가||0)).replace(/\{인원\}/g, String(first.수량||0));
+}
+function qkGen(force){
+  const ph = qkPhrases()[Number($('qkPhrase').value)] || qkPhrases()[0]; const b = $('qkBody');
+  if(ph && (force || !b.value || b._auto === b.value)){ b.value = qkSubst(ph.본문템플릿); b._auto = b.value; }
+  qkSave();
+}
+function qkRenderPhrases(sel){
+  const list = qkPhrases(); $('qkPhrase').innerHTML = list.map((p,i) => `<option value="${i}">${esc(p.이름)}</option>`).join('');
+  $('qkPhrase').value = (sel != null && list[Number(sel)]) ? String(sel) : '0';
+}
+function qkRenderTitles(){
+  $('qkTitleSel').innerHTML = '<option value="">자주 쓰는 제목</option>' + QK.titles.map((t,i) => `<option value="${i}">${esc(t)}</option>`).join('');
+}
+function qkTitlePick(){
+  const t = QK.titles[Number($('qkTitleSel').value)]; if(t == null || $('qkTitleSel').value==='') return;
+  $('qkTitle').value = t.replace(/\{용도\}/g, $('qkUse').value.trim() || '{용도}'); qkSave();
+}
+function qkTitleSave(){
+  const t = $('qkTitle').value.trim(); if(!t) return toast('저장할 제목을 먼저 쓰세요', true);
+  if(QK.titles.includes(t)) return toast('이미 저장된 제목입니다');
+  QK.titles.push(t); qkStore.set('titles', QK.titles); qkRenderTitles(); toast('자주 쓰는 제목에 저장했습니다');
+}
+function qkTitleDel(){
+  const i = $('qkTitleSel').value; if(i==='') return toast('지울 제목을 왼쪽 목록에서 고르세요', true);
+  if(!confirm(`"${QK.titles[Number(i)]}" 제목을 지울까요?`)) return;
+  QK.titles.splice(Number(i),1); qkStore.set('titles', QK.titles); qkRenderTitles();
+}
+function qkPhOpen(){
+  qkPhDraft = qkPhrases().map(p => ({...p}));
+  $('qkPhBar').innerHTML = '<span class="hint" style="margin:0">자리 표시 (누르면 커서 자리에 들어감)</span>' + QK_PH.map(p => `<button type="button" title="${esc(p[1])}" onmousedown="event.preventDefault()" onclick="qkPhInsert('${p[0]}')">${p[0]}</button>`).join('');
+  qkPhRender(); $('qkPhModal').classList.add('on');
+}
+function qkPhRender(){
+  $('qkPhList').innerHTML = qkPhDraft.map((p,i) => `<div class="qk-ph"><div class="head"><input type="text" value="${esc(p.이름)}" placeholder="문구 이름 (예: 물품)" oninput="qkPhDraft[${i}].이름=this.value"><button class="btn text danger" onclick="qkPhDraft.splice(${i},1);qkPhRender()">삭제</button></div>
+    <textarea onfocus="qkPhLast=this" oninput="qkPhDraft[${i}].본문템플릿=this.value">${esc(p.본문템플릿)}</textarea></div>`).join('') || '<div class="empty">문구가 없습니다. [문구 추가]를 누르세요.</div>';
+}
+function qkPhInsert(t){
+  const f = (qkPhLast && $('qkPhList').contains(qkPhLast)) ? qkPhLast : $('qkPhList').querySelector('textarea');
+  if(!f) return toast('먼저 문구를 하나 추가하세요', true);
+  const a = f.selectionStart ?? f.value.length, b = f.selectionEnd ?? a; f.setRangeText(t, a, b, 'end'); f.focus(); f.dispatchEvent(new Event('input', {bubbles:true}));
+}
+function qkPhAdd(){ qkPhDraft.push({이름:'', 본문템플릿:''}); qkPhRender(); const ins = $('qkPhList').querySelectorAll('input'); if(ins.length) ins[ins.length-1].focus(); }
+function qkPhRestore(){ QK_DEFAULT_PHRASES.forEach(d => { if(!qkPhDraft.some(p => p.이름===d.이름)) qkPhDraft.push({...d}); }); qkPhRender(); }
+function qkPhSave(){
+  const list = qkPhDraft.map(p => ({이름:String(p.이름).trim(), 본문템플릿:String(p.본문템플릿).trim()})).filter(p => p.이름 && p.본문템플릿);
+  if(!list.length) return toast('문구가 하나도 없습니다. 이름과 내용을 채우세요', true);
+  QK.phrases = list; qkStore.set('phrases', list); qkRenderPhrases(0); $('qkPhModal').classList.remove('on'); qkGen(true); toast('문구를 저장했습니다');
+}
+makeDrop($('qkDrop'), fs => quoteFilePicked({files:fs}));
+
 makeDrop($('bDrop'), fs=>budgetFilePicked({files:fs}));
 // 화면 어디에 놓아도 브라우저가 파일을 열지 않도록
 window.addEventListener('dragover', e=>{ if([...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
@@ -4066,6 +4380,7 @@ function aiApply(){
     const cls = iMode==='class' ? uCls : 0;
     const add = rows.map(r=>({ 내용:r.내용, 규격:r.규격, 단위:r.단위, 수량:r.수량, 예상단가:r.예상단가, 구매처:'', 출처:'AI', 반:cls }));   // 구매처는 품의 개요의 구매처 선택으로 (장바구니의 개별 판매처는 넣지 않음)
     if($('aiShip').checked && AI.shipping) add.push({ 내용:'배송비', 규격:'', 단위:'건', 수량:1, 예상단가:AI.shipping, 구매처:'', 출처:'AI', 반:cls });
+    if(qkOn()){ qkAddItems(add, $('aiReplace').checked); toast(`${add.length}건을 품목에 넣었습니다. 수량과 단가를 확인하세요.`); aiClose(); return; }
     iDraft = $('aiReplace').checked ? add : itemsFilled().concat(add);
     if(!iDraft.length) iDraft.push({반:cls});
     renderItems(); if(iMode!=='class'){ autoVendor(iDraft); genBody(true); }
