@@ -1213,9 +1213,9 @@
     <div id="aiImgs" style="display:none;gap:8px;flex-wrap:wrap;margin-bottom:8px"></div>
     <textarea id="aiText" style="width:100%" placeholder=""></textarea>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px">
-      <button class="btn small" type="button" onclick="$('aiFile').click()">그림 파일 고르기</button>
-      <input type="file" id="aiFile" accept="image/*" multiple style="display:none" onchange="aiAddFiles(this.files);this.value=''">
-      <span class="hint" style="margin:0">캡처는 Ctrl+V로 바로 붙여 넣을 수 있습니다. 읽은 결과는 넣기 전에 확인할 수 있습니다.</span>
+      <button class="btn small" type="button" onclick="$('aiFile').click()">파일 고르기 (그림, 엑셀, PDF)</button>
+      <input type="file" id="aiFile" accept="image/*,.xlsx,.xls,.pdf,.htm,.html,.csv" multiple style="display:none" onchange="aiAddFiles(this.files);this.value=''">
+      <span class="hint" style="margin:0">캡처는 Ctrl+V로 바로 붙여 넣고, 견적서 파일은 여기로 끌어다 놓아도 됩니다. 읽은 결과는 넣기 전에 확인할 수 있습니다.</span>
     </div>
   </div>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px"><button class="btn primary" id="aiReadBtn" onclick="aiRead()">읽기</button><span class="hint" id="aiMsg" style="margin:0"></span></div>
@@ -3247,7 +3247,7 @@ async function quoteFileText(f){
         const c=document.createElement('canvas'); c.width=Math.round(vp.width); c.height=Math.round(vp.height); const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height);
         await page.render({canvasContext:ctx, viewport:vp}).promise; const u=c.toDataURL('image/jpeg',0.9); imgs.push({part:{inline_data:{mime_type:'image/jpeg',data:u.split(',')[1]}}, thumb:u, w:c.width, h:c.height}); } }
   } else if((head[0]===0x50&&head[1]===0x4B)||(head[0]===0xD0&&head[1]===0xCF)){
-    text=xlsxSheets(buf).map(sh=>sh.A.filter(r=>r.some(v=>v)).map(r=>r.join('\t').replace(/\t+$/,'')).join('\n')).join('\n\n');
+    text=xlsxSheets(buf).map(sh=>`[시트: ${sh.name}]\n`+sh.A.filter(r=>{ const m=r.filter(v=>v&&v!=='0'); return m.length>1 || (m.length===1 && !/^\d{1,3}$/.test(m[0])); }).map(r=>r.join('\t').replace(/\t+$/,'')).join('\n')).join('\n\n');
   } else if(/^image\//.test(f.type||'')){ imgs.push(await aiImagePart(f));
   } else { let t; try{ t=new TextDecoder('utf-8',{fatal:true}).decode(buf); }catch(e){ t=new TextDecoder('euc-kr').decode(buf); }
     const tb=htmlTables(t); text = tb.length ? tb.map(x=>[...x.querySelectorAll('tr')].map(tr=>cellsOf(tr).join('\t')).filter(l=>l.trim()).join('\n')).join('\n\n') : t.replace(/<[^>]+>/g,' ').replace(/[ \t]+/g,' '); }
@@ -3416,17 +3416,23 @@ function quoteRows(A){
   const NAMES=['품명','상품명','물품명','품목명','품목','내용','물품'];
   const hi=A.findIndex(r=>{ const h=r.map(nz); return h.some(v=>NAMES.includes(v)) && h.includes('수량') && h.some(v=>v.includes('단가')); });
   if(hi<0) return null;
-  const H=A[hi].map(nz); const cName=H.findIndex(v=>NAMES.includes(v)), cSpec=H.indexOf('규격'), cUnit=H.indexOf('단위'), cQty=H.indexOf('수량'), cPrice=H.findIndex(v=>v.includes('단가')), cGrade=H.indexOf('학년');
+  const H=A[hi].map(nz); const cName=H.findIndex(v=>NAMES.includes(v)), cSpec=H.findIndex(v=>/^규격/.test(v)), cUnit=H.indexOf('단위'), cQty=H.indexOf('수량'), cPrice=H.findIndex(v=>v.includes('단가')), cGrade=H.indexOf('학년');
+  const cTax=H.findIndex(v=>/^(세액|부가세|부가가치세|VAT)$/i.test(v));   // 부가세를 따로 적은 견적서
   let sup=''; A.slice(0,hi).forEach(r=>{ const i=r.findIndex(v=>nz(v)==='상호'); if(i>=0&&!sup){ const v=r.slice(i+1).find(x=>x); if(v&&!/귀하|귀중/.test(v)) sup=v; } });
-  let total=0; A.forEach(r=>{ const i=r.findIndex(v=>/^(합계|총계|총액|합계금액|총금액)$/.test(nz(v))); if(i>=0){ const n=r.slice(i+1).map(numOf).filter(Boolean); if(n.length) total=n[n.length-1]; } });
-  const rows=[];
+  let total=0; A.forEach(r=>{ const i=r.findIndex(v=>/^(합계|총계|총액|합계금액|총금액)$/.test(nz(v))); if(i>=0){ const n=r.slice(i+1).map(numOf).filter(Boolean); if(n.length) total=Math.max(total, ...n); } });
+  const rows=[]; let vat=false;
   for(let i=hi+1;i<A.length;i++){ const r=A[i]; const name=String(r[cName]||'').trim(); if(!name) continue;
     if(/^(합계|소계|총계|공급가액|세액|부가세)/.test(nz(name))) continue;
     const qty=numOf(r[cQty]), price=numOf(r[cPrice]);
     if(!qty||!price){ if(!/^이하(여백|빈칸)|^끝\.?$/.test(nz(name))) rows.push({sec:true, text:name}); continue; }
-    rows.push({내용:name, 규격:cSpec>=0?String(r[cSpec]||''):'', 단위:cUnit>=0&&r[cUnit]?String(r[cUnit]):'개', 수량:qty, 예상단가:price, 학년:cGrade>=0?String(r[cGrade]||''):''});
+    let p=price; const tax=cTax>=0?numOf(r[cTax]):0;
+    if(tax>0){ p=Math.round((qty*price+tax)/qty); vat=true; }   // 단가는 부가세 포함으로
+    rows.push({내용:name, 규격:cSpec>=0?String(r[cSpec]||''):'', 단위:cUnit>=0&&r[cUnit]?String(r[cUnit]):'개', 수량:qty, 예상단가:p, 학년:cGrade>=0?String(r[cGrade]||''):''});
   }
-  return {rows, sup, total, top:hi===0};
+  // 세액 칸은 없는데 합계가 품목 합의 1.1배면 부가세 별도 견적서로 보고 단가에 10%를 더한다
+  if(!vat && total){ const sum=rows.filter(r=>!r.sec).reduce((t,r)=>t+r.수량*r.예상단가,0);
+    if(sum>0 && Math.abs(total-sum*1.1)<=Math.max(10,sum*0.005)){ rows.forEach(r=>{ if(!r.sec) r.예상단가=Math.round(r.예상단가*1.1); }); vat=true; } }
+  return {rows, sup, total, top:hi===0, vat};
 }
 // 일반 견적서(품명 규격 수량 단가): 첫 줄이 바로 제목 줄이고 업체 정보가 없으면 키드키즈몰 양식
 function parseGenericQuote(A){
@@ -3436,7 +3442,7 @@ function parseGenericQuote(A){
     if(/^배송비/.test(name)){ ship=Math.max(ship, r.수량*r.예상단가); return; }
     if(kid&&!spec){ const k=name.lastIndexOf(' : '); if(k>0){ spec=name.slice(k+3).trim(); name=name.slice(0,k).replace(/\s*(색상\s*)?선택$/,'').trim(); } }
     items.push({내용:name, 규격:spec, 단위:r.단위, 수량:r.수량, 예상단가:r.예상단가, 구매처:src==='견적서'?'':src, 출처:src}); });
-  return {items, ship, 출처:src};
+  return {items, ship, 출처:src, note:q.vat?'부가세(세액)를 따로 적은 견적서라 단가에 부가세를 더했습니다.':''};
 }
 
 // ───────── 담당자 취합 품의: 학년별 견적서 가져오기 / 금액만 입력 ─────────
@@ -3505,7 +3511,7 @@ async function caApply(){ if(!CG) return;
 function openQuote(parsed, fname){
   qDraft=parsed.items.map(x=>({...x,선택:true})); qShip=parsed.ship||0;
   $('qmTitle').textContent=`견적서 가져오기 — ${parsed.출처}`;
-  $('qmInfo').textContent=`${fname} · 품목 ${qDraft.length}건. 내용을 고친 뒤 추가하세요.` + (qDraft.some(x=>x._mismatch)?' 수량으로 나누어떨어지지 않아 단가를 반올림한 항목이 있습니다. 확인하세요.':'');
+  $('qmInfo').textContent=`${fname} · 품목 ${qDraft.length}건. 내용을 고친 뒤 추가하세요.` + (parsed.note?' '+parsed.note:'') + (qDraft.some(x=>x._mismatch)?' 수량으로 나누어떨어지지 않아 단가를 반올림한 항목이 있습니다. 확인하세요.':'');
   $('qmShip').checked=!!qShip; $('qmShip').parentElement.style.display = qShip?'flex':'none'; $('qmShipAmt').textContent=`(${won(qShip)}원)`;
   $('qmReplace').checked = !itemsFilled().length;
   $('qmTable').querySelector('tbody').innerHTML = qDraft.map((q,i)=>`<tr ${q._mismatch?'style="background:var(--warn-tint)"':''}>
@@ -3738,6 +3744,7 @@ function qkPhSave(){
   QK.phrases = list; qkStore.set('phrases', list); qkRenderPhrases(0); $('qkPhModal').classList.remove('on'); qkGen(true); toast('문구를 저장했습니다');
 }
 makeDrop($('qkDrop'), fs => quoteFilePicked({files:fs}));
+makeDrop($('aiZone'), fs => aiAddFiles(fs));   // 너펑(AI) 창에 그림이나 견적서 파일 끌어다 놓기
 new MutationObserver(() => sideSync()).observe($('sideCur'), {childList:true, characterData:true, subtree:true});   // 역할 표시가 바뀌면 선택 상자도 맞춤
 
 makeDrop($('bDrop'), fs=>budgetFilePicked({files:fs}));
@@ -4313,11 +4320,14 @@ const AI = { kind:'', imgs:[], rows:[], shipping:0 };
 const AI_COST_TYPES = /^(교육운영비|운영수당|학습준비물|업무추진비|여비|일반수용비|공공요금|공공요금 및 제세|시설비|자산취득비|급식비|복리후생비|연구개발비|행사비|지급수수료|임차료|기타)$/;
 const AI_KINDS = {
   items: {
-    title: '✨ 너펑(AI)로 품목 읽기', hint: '쇼핑몰 장바구니나 주문 화면에서 글을 드래그해 복사한 것을 붙여 넣거나, 화면을 캡처해 붙여 넣으세요(Ctrl+V). 그림 파일을 골라도 됩니다. 여러 장이면 모두 한 번에 읽습니다.',
+    title: '✨ 너펑(AI)로 품목 읽기', hint: '쇼핑몰 장바구니나 주문 화면에서 글을 드래그해 복사한 것을 붙여 넣거나, 화면이나 견적서를 캡처해 붙여 넣으세요(Ctrl+V). 업체 견적서 파일(엑셀, PDF)을 끌어다 놓아도 양식과 상관없이 읽습니다. 여러 개면 모두 한 번에 읽습니다.',
     placeholder: '여기에 Ctrl+V — 장바구니 글 또는 캡처 그림', apply: '품목에 추가',
     prompt: '다음은 한국 쇼핑몰(지마켓, 쿠팡, 네이버, 아이스크림몰, 학교장터 등)의 장바구니, 주문, 견적 화면에서 복사한 글 또는 캡처한 그림입니다. 구매할 물품 목록을 추출하세요. '
       + 'name: 상품명(옵션이 있으면 상품명 뒤에 괄호로). spec: 규격이나 모델명(없으면 빈 문자열). unit: 단위(개, 세트, 권, 박스 등. 모르면 "개"). qty: 수량(정수). unitPrice: 개당 단가(원, 정수. 합계만 있으면 합계를 수량으로 나눔). '
-      + '배송비, 할인, 쿠폰, 포인트, 합계 줄은 품목에 넣지 말고 shipping(배송비 총액, 원, 없으면 0)에만 적으세요. 광고나 추천 상품은 제외하세요. 금액은 쉼표와 "원"을 뺀 숫자만.',
+      + '배송비, 할인, 쿠폰, 포인트, 합계 줄은 품목에 넣지 말고 shipping(배송비 총액, 원, 없으면 0)에만 적으세요. 광고나 추천 상품은 제외하세요. 금액은 쉼표와 "원"을 뺀 숫자만. '
+      + '업체 견적서(엑셀, PDF, 캡처)일 수도 있습니다. 양식은 업체마다 다르니 품목 표의 제목 줄(품목, 품명, 규격, 수량, 단가, 금액 등)을 찾아 읽고, 공급자, 사업자번호, 계좌, 비어 있거나 0인 줄은 넣지 마세요. '
+      + '부가세(세액)를 따로 적은 견적서라면 unitPrice는 부가세를 포함한 개당 금액으로 하세요 ((공급가액+세액)/수량). 품목 금액을 모두 더한 값이 견적서의 합계 금액과 맞는지 확인하세요. '
+      + '견적서와 거래명세서처럼 같은 품목이 여러 표나 시트에 반복되면 한 번만 넣으세요.',
     schema: { type:'OBJECT', properties:{ items:{ type:'ARRAY', items:{ type:'OBJECT', properties:{ name:{type:'STRING'}, spec:{type:'STRING'}, unit:{type:'STRING'}, qty:{type:'NUMBER'}, unitPrice:{type:'NUMBER'} }, required:['name','qty','unitPrice'] } }, shipping:{ type:'NUMBER' } }, required:['items'] },
     cols: ['내용','규격','단위','수량','예상단가'],
     toRows: out => (out.items||[]).map(it => ({ 내용:String(it.name||'').trim(), 규격:String(it.spec||'').trim(), 단위:String(it.unit||'개').trim()||'개', 수량:Math.max(0, Math.round(Number(it.qty)||0)), 예상단가:Math.max(0, Math.round(Number(it.unitPrice)||0)), 구매처:'', 선택:true })).filter(r=>r.내용),
@@ -4356,8 +4366,16 @@ function aiRenderImgs(){
 }
 async function aiAddFiles(files){
   for(const f of Array.from(files||[])){
-    if(!/^image\//.test(f.type)) { toast('그림 파일만 넣을 수 있습니다 (png, jpg). 엑셀이나 PDF 견적서는 "견적서 가져오기"를 쓰세요', true); continue; }
-    try{ AI.imgs.push(await aiImagePart(f)); }catch(e){ toast(e.message, true); }
+    try{
+      if(/^image\//.test(f.type)){ AI.imgs.push(await aiImagePart(f)); continue; }
+      if(!/\.(xlsx|xls|pdf|html?|csv)$/i.test(f.name)){ toast(`${f.name}: 그림, 엑셀, PDF 파일만 넣을 수 있습니다`, true); continue; }
+      // 업체마다 다른 견적서 양식: 글을 뽑아(글자 없는 PDF는 쪽 그림으로) 그대로 너펑(AI)에게 넘긴다
+      const r = await quoteFileText(f);
+      if(!r.text && !r.imgs.length){ toast(`${f.name}: 읽을 내용을 찾지 못했습니다`, true); continue; }
+      if(r.text) $('aiText').value = ($('aiText').value ? $('aiText').value + '\n\n' : '') + `[파일: ${f.name}]\n` + r.text;
+      AI.imgs.push(...r.imgs);
+      toast(`${f.name}의 내용을 넣었습니다. [읽기]를 누르세요`);
+    }catch(e){ toast(`${f.name}: ${e.message}`, true); }
   }
   aiRenderImgs();
 }
@@ -4408,7 +4426,7 @@ function aiApply(){
 }
 document.addEventListener('paste', e => { if($('aiModal').classList.contains('on')) aiPaste(e); });
 
-const APP_VERSION = '2026-12-11';   // 빌드 날짜 (설치 안내 페이지가 이 값을 읽어 최신 버전을 표시)
+const APP_VERSION = '2026-12-16';   // 빌드 날짜 (설치 안내 페이지가 이 값을 읽어 최신 버전을 표시)
 // ───────── 브라우저 탭 아이콘 ─────────
 const DEFAULT_FAVICON = document.getElementById('favicon').getAttribute('href');
 function setFavicon(src){ $('favicon').href = src || DEFAULT_FAVICON; }
