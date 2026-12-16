@@ -3155,11 +3155,12 @@ async function edufineSend(items, title, summary){
   const text = JSON.stringify({ kind:'nupung.edufine-pumui', version:1, createdAt:new Date().toISOString(), title, summary:String(summary||''), items:list, total:list.reduce((t,i)=>t+Math.round(i.qty*i.price),0) });
   let copied = true; try{ await navigator.clipboard.writeText(text); }catch(e){ copied = false; }
   const got = await new Promise(res => { const id = String(Date.now()) + Math.random().toString(36).slice(2);
-    const on = e => { if(e.source===window && e.data && e.data.__nupungEdufine==='ack' && e.data.id===id){ window.removeEventListener('message', on); res(true); } };
-    window.addEventListener('message', on); window.postMessage({ __nupungEdufine:'send', id, text }, location.origin);
+    const on = e => { if(e.source===window && e.data && e.data.__nupungEdufine==='ack' && e.data.id===id){ window.removeEventListener('message', on); res(e.data.go ? 'go' : true); } };
+    window.addEventListener('message', on); window.postMessage({ __nupungEdufine:'send', id, text, go:true }, location.origin);
     setTimeout(() => { window.removeEventListener('message', on); res(false); }, extInstalled() ? 2500 : 700); });
   const tail = skipped>0 ? ` 내용, 수량, 단가가 빠진 ${skipped}줄은 보내지 않았습니다.` : '';
-  if(got){ $('extModal').classList.remove('on'); toast(`확장 프로그램으로 보냈습니다 (품목 ${list.length}개). 에듀파인 품의등록 화면에서 확장 아이콘을 눌러 채우세요.` + tail); return true; }
+  if(got==='go'){ $('extModal').classList.remove('on'); toast(`에듀파인을 열어 품의등록 화면까지 들어갑니다 (품목 ${list.length}개). 로그인 화면이 나오면 로그인하세요. 제목과 개요가 들어간 뒤 [예산선택]으로 예산을 고르면 품목이 자동으로 들어갑니다.` + tail); return true; }
+  if(got){ $('extModal').classList.remove('on'); toast(`확장 프로그램으로 보냈습니다 (품목 ${list.length}개). 에듀파인 품의등록 화면에서 확장 아이콘을 눌러 채우세요. 확장 프로그램을 새 버전으로 바꾸면 에듀파인까지 자동으로 들어갑니다.` + tail); return true; }
   // 확장 프로그램이 없다: 설치 방법을 띄운다 (자료는 복사해 두었으므로 설치 뒤 확장 창의 [클립보드에서 가져오기]로도 넣을 수 있다)
   edufineLast = { items, title, summary };
   $('extMsg').style.color = '';
