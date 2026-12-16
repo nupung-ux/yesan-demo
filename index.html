@@ -76,6 +76,7 @@
   .side .navi em{margin-left:auto;font-style:normal;font-size:11px;background:#e8792f;color:#fff;border-radius:999px;padding:1px 7px}
   .side .navi.on em{background:#fff;color:#3a6fd8}
   .side .side-bottom{margin-top:auto;padding-top:10px;border-top:1px solid #2b3a60}
+  .side .side-ver{font-size:11.5px;color:#7f8db0;margin:8px 10px 0}
   .side .adminlink{text-decoration:none;font-size:14.5px;padding:9px 10px;color:#c6d0e3}
   .side .adminlink:hover{color:#fff}
   @media(max-width:860px){.layout{display:block}.side{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line)}.side .side-bottom{margin-top:10px}}
@@ -348,6 +349,7 @@
     <button class="navi" id="navQuick" onclick="goQuick()" title="배부된 예산과 상관없이 품의 하나를 바로 만듭니다"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg><span>품의 작성기</span><em>단건</em></button>
     <button class="navi" onclick="helpOpen()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7"/></svg><span>사용 설명서</span></button>
     <button class="navi adminlink" id="navAdmin" onclick="openAdmin()" title="관리자"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>관리자</span></button>
+    <div class="side-ver">예산 관리 프로그램 <span class="appver"></span></div>
   </div>
 </aside>
 <div class="maincol">
@@ -355,7 +357,7 @@
   <img class="logo" id="hdLogo" alt="" style="display:none;cursor:pointer" title="홈 화면으로" onclick="goHome()">
   <span class="school" id="hdSchool" style="cursor:pointer" title="홈 화면으로" onclick="goHome()">교육활동 예산 관리</span>
   <span class="year" id="hdYear"></span>
-  <span class="year" style="font-size:12px">made by 너펑이</span>
+  <span class="year" style="font-size:12px"><span class="appver"></span> made by 너펑이</span>
   <span class="crumb" id="hdCrumb"></span>
 </div></div>
 
@@ -4428,6 +4430,7 @@ function aiApply(){
 document.addEventListener('paste', e => { if($('aiModal').classList.contains('on')) aiPaste(e); });
 
 const APP_VERSION = '2026-12-16';   // 빌드 날짜 (설치 안내 페이지가 이 값을 읽어 최신 버전을 표시)
+document.querySelectorAll('.appver').forEach(e => { e.textContent = 'v' + APP_VERSION.replace(/-/g, '.'); });   // 화면에 버전 표시
 // ───────── 브라우저 탭 아이콘 ─────────
 const DEFAULT_FAVICON = document.getElementById('favicon').getAttribute('href');
 function setFavicon(src){ $('favicon').href = src || DEFAULT_FAVICON; }
