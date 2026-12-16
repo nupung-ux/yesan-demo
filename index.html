@@ -543,6 +543,7 @@
         <li><b>제목과 개요</b>: 문구 종류와 용도를 고르면 개요가 자동으로 만들어집니다. 자주 쓰는 제목은 [☆ 제목 저장]으로, 문구는 [문구 관리]에서 고치거나 추가합니다.</li>
         <li><b>에듀파인에 옮기기</b>: 제목, 개요를 복사해 붙이고, 품목은 업로드 양식으로 올리거나 확장 프로그램으로 보냅니다.</li>
       </ol>
+      <p><b>바로가기 주소</b>: 프로그램 주소 끝에 <code>?go=quick</code>을 붙이면 품의 작성기가 바로 열립니다. 품의 작성기 오른쪽 위 [🔗 바로가기 주소]를 누르면 주소가 복사되니 즐겨찾기에 넣어 두세요.</p>
       <p><b>지난 품의</b>: 품의는 [보관하기]를 누르거나, 에듀파인으로 보내기, 양식 받기, 새로 시작을 누를 때 이 브라우저에 자동으로 보관됩니다(최근 100건). 오른쪽 위 [🗂 지난 품의]에서 찾아 불러와 고쳐 쓸 수 있습니다.</p>
       <p class="tip">쓰던 내용은 이 컴퓨터의 브라우저에만 저장됩니다. 다른 컴퓨터에서는 보이지 않고, 예산 사용액에도 반영되지 않습니다. 배부받은 예산을 쓰는 품의는 예산 사용자 화면에서 만드세요.</p>
     </section>
@@ -577,7 +578,7 @@
   <section class="screen" id="sc-quick">
     <div class="qk-hd">
       <div><h1>품의 작성기</h1><p>배부된 예산과 상관없이 품의 하나를 바로 만듭니다. 쓰던 내용은 이 컴퓨터의 브라우저에만 저장되고, 예산 사용액에는 들어가지 않습니다.</p></div>
-      <span style="margin-left:auto;display:flex;gap:8px"><button class="btn" onclick="qkHistOpen()" title="이 컴퓨터에 보관해 둔 지난 품의를 다시 불러옵니다">🗂 지난 품의 <span id="qkHistCnt"></span></button><button class="btn" onclick="qkHistSave(true)" title="지금 쓰는 품의를 이 컴퓨터에 보관합니다">보관하기</button><button class="btn" onclick="qkReset()">새로 시작</button></span>
+      <span style="margin-left:auto;display:flex;gap:8px"><button class="btn text" onclick="qkCopyLink()" title="품의 작성기로 바로 들어오는 주소를 복사합니다. 즐겨찾기에 넣거나 선생님들께 알려 줄 때 쓰세요">🔗 바로가기 주소</button><button class="btn" onclick="qkHistOpen()" title="이 컴퓨터에 보관해 둔 지난 품의를 다시 불러옵니다">🗂 지난 품의 <span id="qkHistCnt"></span></button><button class="btn" onclick="qkHistSave(true)" title="지금 쓰는 품의를 이 컴퓨터에 보관합니다">보관하기</button><button class="btn" onclick="qkReset()">새로 시작</button></span>
     </div>
     <div id="qkWrap">
       <div class="stepbox dropz" id="qkDrop" data-drop="견적서 파일을 여기에 놓으세요">
@@ -2353,7 +2354,10 @@ async function initCore(){
   if(!boot.grades.length) $('userHint').innerHTML = '학급 구성이 아직 없습니다. 관리자 화면에서 학년별 학급 수를 입력하세요.';
   else $('userHint').innerHTML = '';
   renderMem();
-  if(!init._restored){ init._restored=true; try{ await restoreSession(); } finally { $('boot').style.display='none'; } }
+  if(!init._restored){ init._restored=true;
+    // 주소 끝에 ?go=quick (또는 #quick)을 붙이면 품의 작성기로 바로 들어간다
+    const direct = params.get('go')==='quick' || /^#(quick|품의)$/.test(decodeURIComponent(location.hash||''));
+    try{ if(direct) goQuick(); else await restoreSession(); } finally { $('boot').style.display='none'; } }
 }
 // ───────── 처음 설정 ─────────
 let SETUP_CODE = DEFAULT_SCHOOL;
@@ -3656,6 +3660,9 @@ function qkHistDel(id){
   const r = qkHistAll().find(x => x.id === id); if(!r || !confirm(`"${r.title || '(제목 없음)'}" 보관 기록을 지울까요?`)) return;
   qkStore.set('history', qkHistAll().filter(x => x.id !== id)); qkHistCount(); qkHistRender();
 }
+/** 품의 작성기로 바로 들어오는 주소 */
+function qkLink(){ const u = new URL(location.href); u.hash = ''; u.searchParams.set('go', 'quick'); return u.toString(); }
+function qkCopyLink(){ copyText(qkLink(), '품의 작성기 바로가기 주소'); }
 function goQuick(){
   document.querySelectorAll('.screen').forEach(x => x.classList.remove('on'));
   $('sc-quick').classList.add('on'); $('hdCrumb').innerHTML = '';
