@@ -698,8 +698,11 @@
         </div>
       </div>
       <h3 style="margin:22px 0 8px">너펑(AI) 도우미</h3>
-      <div class="hint">Claude 키나 Gemini 키를 넣으면 품의 품목(장바구니 글, 캡처, 견적서 파일)과 예산 등록(에듀파인 화면 캡처)을 너펑(AI)가 읽어 채워 줍니다. 하나만 넣어도 됩니다. 둘 다 넣으면 <b>Claude를 먼저 쓰고</b>, Claude가 안 될 때만 Gemini로 넘어갑니다. 둘 다 비우면 너펑(AI) 버튼이 보이지 않습니다.</div>
-      <div style="margin-top:12px;font-weight:700">① Claude <span class="hint" style="margin:0;display:inline;font-weight:400">먼저 사용 · 유료(쓴 만큼) · 보낸 내용을 학습에 쓰지 않음</span></div>
+      <div class="hint">Claude, GPT, Gemini 중 하나의 키만 넣어도 품의 품목(장바구니 글, 캡처, 견적서 파일)과 예산 등록(에듀파인 화면 캡처)을 너펑(AI)가 읽어 채워 줍니다. 여러 개를 넣으면 아래에서 고른 AI를 먼저 쓰고, 안 될 때 키가 있는 다음 AI로 넘어갑니다. 모두 비우면 너펑(AI) 버튼이 보이지 않습니다.</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px"><label class="f" style="margin:0;font-weight:700">먼저 쓸 AI</label>
+        <select id="sAiFirst"><option value="">자동 (Claude → GPT → Gemini)</option><option value="claude">Claude 먼저</option><option value="gpt">GPT 먼저</option><option value="gemini">Gemini 먼저</option></select>
+        <span class="hint" style="margin:0">고른 AI의 키가 없으면 키가 있는 AI를 차례로 씁니다.</span></div>
+      <div style="margin-top:12px;font-weight:700">① Claude <span class="hint" style="margin:0;display:inline;font-weight:400">유료(쓴 만큼), 보낸 내용을 학습에 쓰지 않음</span></div>
       <div class="grid c2" style="margin-top:6px">
         <div><label class="f">Claude API 키</label><div style="display:flex;gap:6px"><input type="password" id="sClKey" style="flex:1" placeholder="sk-ant-…" autocomplete="off"><button class="btn small" type="button" onclick="const i=$('sClKey');i.type=i.type==='password'?'text':'password'">보기</button></div></div>
         <div><label class="f">모델 이름 <span class="hint" style="margin:0;display:inline">(보통 비워 둡니다. 비우면 값이 싼 haiku부터 자동으로 씁니다)</span></label><input type="text" id="sClModel" style="width:100%" placeholder="비워 두면 자동"></div>
@@ -712,7 +715,20 @@
           <li>이 키는 선생님들 브라우저에서 바로 쓰이므로 프로그램을 여는 사람은 누구나 볼 수 있습니다. 유료 키라서 Gemini 무료 키보다 조심해야 합니다. Console의 Limits에서 <b>월 사용 한도</b>를 낮게 걸어 두고, 이 프로그램 전용 키를 따로 만들어 쓰세요. 이상하면 Console에서 키를 지우면 바로 막힙니다.</li>
         </ol>
       </details>
-      <div style="margin-top:16px;font-weight:700">② Gemini <span class="hint" style="margin:0;display:inline;font-weight:400">Claude 키가 없거나 Claude가 안 될 때 사용 · 무료 등급 가능</span></div>
+      <div style="margin-top:16px;font-weight:700">② GPT (OpenAI) <span class="hint" style="margin:0;display:inline;font-weight:400">유료(쓴 만큼), API로 보낸 내용은 기본적으로 학습에 쓰지 않음</span></div>
+      <div class="grid c2" style="margin-top:6px">
+        <div><label class="f">OpenAI API 키</label><div style="display:flex;gap:6px"><input type="password" id="sGpKey" style="flex:1" placeholder="sk-…" autocomplete="off"><button class="btn small" type="button" onclick="const i=$('sGpKey');i.type=i.type==='password'?'text':'password'">보기</button></div></div>
+        <div><label class="f">모델 이름 <span class="hint" style="margin:0;display:inline">(보통 비워 둡니다. 비우면 값이 싼 소형 모델을 자동으로 찾아 씁니다)</span></label><input type="text" id="sGpModel" style="width:100%" placeholder="비워 두면 자동"></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><button class="btn small" onclick="aiTestGpt()">연결 확인</button><span class="hint" id="sGpMsg" style="margin:0"></span></div>
+      <details style="margin-top:8px"><summary class="hint" style="cursor:pointer;margin:0">GPT 키 받는 방법과 주의할 점</summary>
+        <ol class="hint" style="margin:6px 0 0;padding-left:20px">
+          <li>ChatGPT 구독(Plus 등)과 API는 따로입니다. API 키는 platform.openai.com 에서 만듭니다. 로그인 → API keys → Create new secret key → 키를 복사해 위 칸에 넣고 저장합니다. 키는 만들 때 한 번만 보입니다.</li>
+          <li>API는 미리 충전한 크레딧에서 쓴 만큼 나갑니다. Billing에서 크레딧을 충전하세요. 크레딧이 없으면 "크레딧이 없습니다"라고 나오고, 다른 AI 키가 있으면 그쪽으로 넘어갑니다.</li>
+          <li>이 키는 선생님들 브라우저에서 바로 쓰이므로 프로그램을 여는 사람은 누구나 볼 수 있습니다. Limits에서 <b>월 사용 한도</b>를 낮게 걸고, 이 프로그램 전용 키(가능하면 전용 프로젝트)를 따로 만들어 쓰세요. 이상하면 키를 지우면 바로 막힙니다.</li>
+        </ol>
+      </details>
+      <div style="margin-top:16px;font-weight:700">③ Gemini <span class="hint" style="margin:0;display:inline;font-weight:400">무료 등급 가능</span></div>
       <div class="grid c2" style="margin-top:10px">
         <div><label class="f">Gemini API 키</label><div style="display:flex;gap:6px"><input type="password" id="sAiKey" style="flex:1" placeholder="AIza…" autocomplete="off"><button class="btn small" type="button" onclick="const i=$('sAiKey');i.type=i.type==='password'?'text':'password'">보기</button></div></div>
         <div><label class="f">모델 이름 <span class="hint" style="margin:0;display:inline">(보통 비워 둡니다. 비우면 이 키로 쓸 수 있는 최신 flash 모델을 자동으로 찾아 씁니다)</span></label><input type="text" id="sAiModel" style="width:100%" placeholder="비워 두면 자동"></div>
@@ -1480,7 +1496,7 @@ async function getBootstrap() {
   const s = await settings_();
   const depts = (await col_('부서')).sort((a, b) => num_(a.순서) - num_(b.순서));
   return {
-    학교코드: SID, 학교명: s.학교명, 학교마크: s.학교마크 || '', ai: { 키: s.gemini키 || '', 모델: s.gemini모델 || '', claude키: s.claude키 || '', claude모델: s.claude모델 || '' }, 학년도: YEAR, 읽기전용: READONLY, 현재학년도: s.학년도,
+    학교코드: SID, 학교명: s.학교명, 학교마크: s.학교마크 || '', ai: { 키: s.gemini키 || '', 모델: s.gemini모델 || '', claude키: s.claude키 || '', claude모델: s.claude모델 || '', gpt키: s.gpt키 || '', gpt모델: s.gpt모델 || '', 우선: s.ai우선 || '' }, 학년도: YEAR, 읽기전용: READONLY, 현재학년도: s.학년도,
     관리자설정됨: !!s.관리자비밀번호해시,
     학년비밀번호사용: s.학년비밀번호사용 === 'Y',
     grades: gradesOf_(s),
@@ -1544,7 +1560,7 @@ async function adminSaveSettings(pw, patch) {
     if (k === '학년비밀번호사용') { yp[k] = v === 'Y' ? 'Y' : 'N'; return; }
     if (/^학년비밀번호_([1-6]|전담)$/.test(k)) { yp[k] = String(v || ''); return; }
     if (k === '학교명' || k === '구매처목록') sp[k] = String(v || '');
-    if (k === 'gemini키' || k === 'gemini모델' || k === 'claude키' || k === 'claude모델') sp[k] = String(v || '').trim();
+    if (k === 'gemini키' || k === 'gemini모델' || k === 'claude키' || k === 'claude모델' || k === 'gpt키' || k === 'gpt모델' || k === 'ai우선') sp[k] = String(v || '').trim();
   });
   if (Object.keys(sp).length) await FS.update(schoolPath_(), sp);
   if (Object.keys(yp).length) await FS.set(yearPath_(), Object.assign(await yearDoc_(), yp));
@@ -1618,7 +1634,7 @@ async function adminResetData(pw, mode) {
     await batch_(ops);
     const s = await school_();
     const salt = newId_() + newId_();
-    await FS.set(schoolPath_(), { 학교명: s.학교명, 학교마크: s.학교마크 || '', gemini키: s.gemini키 || '', gemini모델: s.gemini모델 || '', claude키: s.claude키 || '', claude모델: s.claude모델 || '', 학년도: YEAR, 관리자비밀번호해시: '', 솔트: salt, 구매처목록: '지마켓,아이스크림몰,학교장터,쿠팡', 생성일: s.생성일 || now_() });
+    await FS.set(schoolPath_(), { 학교명: s.학교명, 학교마크: s.학교마크 || '', gemini키: s.gemini키 || '', gemini모델: s.gemini모델 || '', claude키: s.claude키 || '', claude모델: s.claude모델 || '', gpt키: s.gpt키 || '', gpt모델: s.gpt모델 || '', ai우선: s.ai우선 || '', 학년도: YEAR, 관리자비밀번호해시: '', 솔트: salt, 구매처목록: '지마켓,아이스크림몰,학교장터,쿠팡', 생성일: s.생성일 || now_() });
     await FS.set(yearPath_(), Object.assign({}, DEFAULT_YEAR_SETTINGS));
     await FS.batch(DEFAULT_PHRASES.map((p, i) => opSet_('문구', { id: newId_(), 범위: '관리자', 이름: p.이름, 본문템플릿: p.본문템플릿, 순서: i + 1 })));
     CACHE = {};
@@ -1693,7 +1709,7 @@ async function adminImport(pw, data, mode, exact) {
     const cur = await school_();
     const src = data.school || {};
     const merged = Object.assign({}, cur);
-    ['학교명', '구매처목록', '관리자비밀번호해시', '솔트', '학교마크', 'gemini키', 'gemini모델', 'claude키', 'claude모델'].forEach(k => { if (src[k] !== undefined && src[k] !== '') merged[k] = src[k]; });
+    ['학교명', '구매처목록', '관리자비밀번호해시', '솔트', '학교마크', 'gemini키', 'gemini모델', 'claude키', 'claude모델', 'gpt키', 'gpt모델', 'ai우선'].forEach(k => { if (src[k] !== undefined && src[k] !== '') merged[k] = src[k]; });
     ops.push({ op: 'set', name: '__school', path: schoolPath_(), data: merged });
   }
   ops.push(logOp_('관리자', '가져오기', `${years.join(',')}학년도`, `${mode === 'all' ? '전체' : '예산 데이터'} ${count}건${exact ? `, 백업 뒤 자료 ${removed}건 삭제` : ''}`));
@@ -3269,7 +3285,7 @@ async function quoteFileText(f){
   return {text:text.trim(), imgs};
 }
 async function quoteToAi(){
-  const f=qFail; if(!f) return; if(!aiEnabled()) return toast('관리자가 학교 설정에 Claude 또는 Gemini API 키를 넣으면 쓸 수 있습니다', true);
+  const f=qFail; if(!f) return; if(!aiEnabled()) return toast('관리자가 학교 설정에 Claude, GPT, Gemini 중 하나의 API 키를 넣으면 쓸 수 있습니다', true);
   const btn=$('qHelpAiBtn'); btn.disabled=true; btn.textContent='파일을 여는 중…';
   try{
     const r=await quoteFileText(f); if(!r.text && !r.imgs.length) throw new Error('파일에서 읽을 내용을 찾지 못했습니다.');
@@ -3989,6 +4005,7 @@ function renderAdmin(){
   $('sSchool').value = s.학교명||''; $('sYear').value = s.학년도||''; $('shareUrl').textContent = shareUrl(); setLogoUI(s.학교마크||'');
   $('sAiKey').value = s.gemini키||''; $('sAiModel').value = s.gemini모델||''; $('sAiMsg').textContent = '';
   $('sClKey').value = s.claude키||''; $('sClModel').value = s.claude모델||''; $('sClMsg').textContent = '';
+  $('sGpKey').value = s.gpt키||''; $('sGpModel').value = s.gpt모델||''; $('sGpMsg').textContent = ''; $('sAiFirst').value = s.ai우선||'';
   $('sClasses').innerHTML = [1,2,3,4,5,6].map(g=>`<div><label class="f">${g}학년</label><input type="number" min="0" max="20" id="sc_${g}" value="${s['학급수_'+g]||0}" style="width:100%"></div>`).join('');
   $('sUsePw').checked = s.학년비밀번호사용==='Y';
   $('sPwBox').innerHTML = [1,2,3,4,5,6,'전담'].map(g=>`<div><label class="f">${g==='전담'?'전담':g+'학년'}</label><input type="text" id="spw_${g}" value="${esc(s['학년비밀번호_'+g]||'')}" style="width:100%" placeholder="비우면 통과"></div>`).join('');
@@ -4045,7 +4062,7 @@ async function removeLogo(){
   setLogoUI(''); toast('학교 마크를 지웠습니다');
 }
 async function saveSchool(){
-  const patch = { 학교명:$('sSchool').value.trim(), 학년도:$('sYear').value.trim(), 학년비밀번호사용: $('sUsePw').checked?'Y':'N', gemini키: $('sAiKey').value.trim(), gemini모델: $('sAiModel').value.trim(), claude키: $('sClKey').value.trim(), claude모델: $('sClModel').value.trim() };
+  const patch = { 학교명:$('sSchool').value.trim(), 학년도:$('sYear').value.trim(), 학년비밀번호사용: $('sUsePw').checked?'Y':'N', gemini키: $('sAiKey').value.trim(), gemini모델: $('sAiModel').value.trim(), claude키: $('sClKey').value.trim(), claude모델: $('sClModel').value.trim(), gpt키: $('sGpKey').value.trim(), gpt모델: $('sGpModel').value.trim(), ai우선: $('sAiFirst').value };
   [1,2,3,4,5,6].forEach(g=>patch['학급수_'+g]=$('sc_'+g).value);
   [1,2,3,4,5,6,'전담'].forEach(g=>patch['학년비밀번호_'+g]=$('spw_'+g).value.trim());
   admin.settings = await call('adminSaveSettings', adminPw, patch);
@@ -4173,7 +4190,7 @@ const AI_BASE = 'https://generativelanguage.googleapis.com/v1beta';
 const AI_FALLBACK = ['gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-flash-latest'];   // 목록 조회가 안 될 때만 쓰는 예비 순서
 function aiKey(){ return (boot && boot.ai && boot.ai.키) || ''; }
 function aiModel(){ return ((boot && boot.ai && boot.ai.모델) || '').trim(); }   // 관리자가 지정한 모델 (비우면 자동)
-function aiEnabled(){ return !!(aiKey() || claudeKey()); }
+function aiEnabled(){ return !!(aiKey() || claudeKey() || gptKey()); }
 function aiToggleButtons(){ document.querySelectorAll('.aiOnly').forEach(e => { e.style.display = aiEnabled() ? '' : 'none'; }); }
 const aiState = { models: null, modelsKey: '', working: '' };   // 조회한 모델 목록과 마지막으로 성공한 모델 (이 화면에서만 기억)
 /** 이 키로 쓸 수 있는 모델 목록 (글+그림 → 글 생성이 되는 것만). 최신 버전, flash, 정식 버전 순으로 정렬 */
@@ -4350,13 +4367,103 @@ async function claudeJson(parts, schema, key, model){
   if(model) throw new Error((lastErr ? lastErr.message : '') + ' 관리자 → 학교 설정의 Claude 모델 이름을 비우면 쓸 수 있는 모델을 자동으로 찾습니다.');
   throw new Error((lastErr ? lastErr.message + ' ' : '') + `시도한 모델: ${tried.join(', ')}`);
 }
-/** 너펑(AI) 공용 호출: Claude 키가 있으면 Claude 먼저, 실패하면 Gemini(키가 있을 때)로 */
-async function aiJson(parts, schema){
-  if(claudeKey()){
-    try{ return await claudeJson(parts, schema); }
-    catch(e){ if(!aiKey()) throw e; const out = await geminiJson(parts, schema); out.__note = 'Claude가 응답하지 않아 Gemini로 읽었습니다. (' + (e.message||e) + ')'; return out; }
+// ───────── GPT (OpenAI) ─────────
+const GPT_BASE = 'https://api.openai.com/v1';
+const GPT_FALLBACK = ['gpt-5-mini', 'gpt-4.1-mini', 'gpt-4o-mini'];   // 목록 조회가 안 될 때만 쓰는 예비 순서
+const gptState = { models: null, modelsKey: '', working: '' };
+function gptKey(){ return (boot && boot.ai && boot.ai.gpt키) || ''; }
+function gptModel(){ return ((boot && boot.ai && boot.ai.gpt모델) || '').trim(); }
+function gptHeaders(key){ return { 'content-type':'application/json', 'authorization': 'Bearer ' + key }; }
+function gptMapError(status, code, msg, model){
+  if(status===401 || code==='invalid_api_key') return new Error('OpenAI API 키가 올바르지 않습니다. 관리자 → 학교 설정에서 키를 확인하세요.');
+  if(code==='insufficient_quota' || /quota|billing/i.test(msg)) return new Error('OpenAI API 크레딧이 없습니다. platform.openai.com 의 Billing에서 크레딧을 충전하세요.');
+  if(code==='unsupported_country_region_territory') return new Error('이 지역에서는 OpenAI API를 쓸 수 없습니다.');
+  if(status===404 || code==='model_not_found') return new Error(`GPT 모델 이름(${model})을 찾을 수 없거나 이 키로 쓸 수 없습니다.`);
+  if(status===403) return new Error('이 OpenAI 키로는 쓸 수 없습니다. ' + msg);
+  if(status===429) return new Error(`GPT 사용 한도를 넘었습니다 (${model}). 잠시 뒤 다시 시도하세요.`);
+  if(status>=500) return new Error(`지금 GPT(${model})가 혼잡합니다. 잠시 뒤 다시 시도하세요.`);
+  return new Error('GPT 오류: ' + msg);
+}
+/** 이 키로 쓸 수 있는 값싼 소형 모델 (luna, mini, nano 순, 각각 최신 순). 큰 모델은 자동으로 쓰지 않는다 */
+async function gptListModels(key){
+  if(gptState.models && gptState.modelsKey === key) return gptState.models;
+  const r = await fetch(`${GPT_BASE}/models`, { headers: gptHeaders(key) });
+  const j = await r.json().catch(()=>({}));
+  if(!r.ok){ const er = j.error || {}; throw gptMapError(r.status, er.code, er.message || ('HTTP '+r.status), ''); }
+  const NOT = /audio|realtime|transcribe|tts|search|image|codex|embedding|moderation|instruct|pro|preview|computer|dall|whisper|davinci|babbage|-\d{4}-\d{2}-\d{2}$/i;
+  const all = (j.data||[]).filter(m => m && /^gpt-/i.test(m.id) && !NOT.test(m.id));
+  const pick = re => all.filter(m => re.test(m.id)).sort((a,b) => (b.created||0) - (a.created||0)).map(m => m.id);
+  const list = [...new Set([...pick(/luna/i).slice(0,2), ...pick(/mini/i).slice(0,2), ...pick(/nano/i).slice(0,1)])];
+  gptState.models = list; gptState.modelsKey = key;
+  return list;
+}
+async function gptModelCandidates(key, model){
+  const out = []; const push = m => { if(m && !out.includes(m)) out.push(m); };
+  push(model); if(!model) push(gptState.working);
+  if(!model){ let list = []; try{ list = await gptListModels(key); }catch(e){ if(/키가 올바르지|크레딧|쓸 수 없습니다/.test(e.message)) throw e; }
+    (list.length ? list : GPT_FALLBACK).forEach(push); }
+  return out.slice(0, 4);
+}
+/** Responses API + 함수 호출로 정해진 틀의 JSON을 받는다 */
+async function gptJson(parts, schema, key, model){
+  key = key || gptKey(); model = (model || gptModel()).trim();
+  if(!key) throw new Error('OpenAI API 키가 없습니다.');
+  const content = [...parts.filter(p => p.inline_data).map(p => ({ type:'input_image', image_url:`data:${p.inline_data.mime_type};base64,${p.inline_data.data}` })),
+                   ...parts.filter(p => p.text !== undefined).map(p => ({ type:'input_text', text:p.text }))];
+  const tried = []; let lastErr = null;
+  for(const m of await gptModelCandidates(key, model)){
+    tried.push(m);
+    let r;
+    try{
+      r = await fetch(`${GPT_BASE}/responses`, { method:'POST', headers: gptHeaders(key),
+        body: JSON.stringify({ model: m, max_output_tokens: 16000, store: false, input:[{ role:'user', content }],
+          tools:[{ type:'function', name:'result', description:'읽어 낸 결과를 정해진 틀에 담아 넘깁니다.', parameters: claudeSchema(schema), strict: false }],
+          tool_choice:{ type:'function', name:'result' } }) });
+    }catch(e){ throw new Error('OpenAI에 연결하지 못했습니다. 인터넷 연결을 확인하세요.'); }
+    const j = await r.json().catch(()=>({}));
+    if(!r.ok){
+      const er = j.error || {}; const msg = er.message || r.statusText || ('HTTP ' + r.status);
+      lastErr = gptMapError(r.status, er.code, msg, m);
+      if(/크레딧|키가 올바르지|지역/.test(lastErr.message)) throw lastErr;
+      if(r.status===404 || r.status===429 || r.status>=500 || er.code==='model_not_found' || (r.status===400 && (er.param==='model' || /model/i.test(msg)))) continue;
+      throw lastErr;
+    }
+    if(j.status === 'incomplete' && j.incomplete_details && j.incomplete_details.reason === 'max_output_tokens') throw new Error('내용이 너무 길어 너펑(AI)가 끝까지 읽지 못했습니다. 나눠서 넣어 주세요.');
+    const call = (j.output||[]).find(o => o.type === 'function_call');
+    let out = null; try{ out = call ? JSON.parse(call.arguments || '{}') : null; }catch(e){ out = null; }
+    if(!out){ lastErr = new Error('너펑(AI)가 답을 주지 않았습니다. 다시 시도해 보세요.'); continue; }
+    gptState.working = m; out.__model = m; return out;
   }
-  return geminiJson(parts, schema);
+  if(model) throw new Error((lastErr ? lastErr.message : '') + ' 관리자 → 학교 설정의 GPT 모델 이름을 비우면 쓸 수 있는 모델을 자동으로 찾습니다.');
+  throw new Error((lastErr ? lastErr.message + ' ' : '') + `시도한 모델: ${tried.join(', ')}`);
+}
+async function aiTestGpt(){
+  const key = $('sGpKey').value.trim(), model = $('sGpModel').value.trim(); const m = $('sGpMsg');
+  if(!key){ m.style.color='var(--danger)'; m.textContent='키를 먼저 넣으세요.'; return; }
+  m.style.color='var(--ink-3)'; m.textContent='확인 중… (쓸 수 있는 모델을 찾아 연결해 봅니다)';
+  gptState.models = null; gptState.working = '';
+  try{
+    const out = await gptJson([{ text: 'ok 값을 true로 해서 결과를 넘겨 주세요.' }], { type:'OBJECT', properties:{ ok:{ type:'BOOLEAN' } }, required:['ok'] }, key, model);
+    const list = gptState.models || [];
+    m.style.color='var(--ok)';
+    m.innerHTML = `연결됐습니다. 이번에 쓴 모델: <b>${esc(out.__model||model)}</b>. 저장을 눌러 주세요.` + (list.length ? `<br>모델 이름을 비워 두면 이 순서로 자동 시도합니다: ${list.map(esc).join(', ')}` : '');
+  }catch(e){ m.style.color='var(--danger)'; m.textContent = e.message || String(e); }
+}
+
+/** 너펑(AI) 공용 호출: 먼저 쓸 AI부터, 실패하면 키가 있는 다음 AI로 */
+async function aiJson(parts, schema){
+  const P = { claude:{ name:'Claude', has: claudeKey, run: () => claudeJson(parts, schema) },
+              gpt:{ name:'GPT', has: gptKey, run: () => gptJson(parts, schema) },
+              gemini:{ name:'Gemini', has: aiKey, run: () => geminiJson(parts, schema) } };
+  const first = (boot && boot.ai && boot.ai.우선) || '';
+  const order = [first, 'claude', 'gpt', 'gemini'].filter((k, i, a) => P[k] && a.indexOf(k) === i && P[k].has());
+  if(!order.length) throw new Error('너펑(AI) 키가 없습니다. 관리자 → 학교 설정에서 키를 넣으세요.');
+  const fails = [];
+  for(const k of order){
+    try{ const out = await P[k].run(); if(fails.length) out.__note = `${fails.map(f => f.name).join(', ')}가 응답하지 않아 ${P[k].name}로 읽었습니다. (${fails[fails.length-1].msg})`; return out; }
+    catch(e){ fails.push({ name: P[k].name, msg: e.message || String(e) }); }
+  }
+  throw new Error(fails.length === 1 ? fails[0].msg : fails.map(f => `${f.name}: ${f.msg}`).join(' / '));
 }
 async function aiTestClaude(){
   const key = $('sClKey').value.trim(), model = $('sClModel').value.trim(); const m = $('sClMsg');
@@ -4408,7 +4515,7 @@ const AI_KINDS = {
   },
 };
 function aiOpen(kind){
-  if(!aiEnabled()) return toast('관리자가 학교 설정에 Claude 또는 Gemini API 키를 넣으면 쓸 수 있습니다', true);
+  if(!aiEnabled()) return toast('관리자가 학교 설정에 Claude, GPT, Gemini 중 하나의 API 키를 넣으면 쓸 수 있습니다', true);
   AI.kind = kind; AI.imgs = []; AI.rows = []; AI.shipping = 0; AI.fromQuote = false;
   const K = AI_KINDS[kind];
   $('aimTitle').textContent = K.title; $('aimHint').textContent = K.hint; $('aiText').value = ''; $('aiText').placeholder = K.placeholder;
@@ -4482,7 +4589,7 @@ function aiApply(){
 }
 document.addEventListener('paste', e => { if($('aiModal').classList.contains('on')) aiPaste(e); });
 
-const APP_VERSION = '2026-12-16';   // 빌드 날짜 (설치 안내 페이지가 이 값을 읽어 최신 버전을 표시)
+const APP_VERSION = '2026-12-22';   // 빌드 날짜 (설치 안내 페이지가 이 값을 읽어 최신 버전을 표시)
 document.querySelectorAll('.appver').forEach(e => { e.textContent = 'v' + APP_VERSION.replace(/-/g, '.'); });   // 화면에 버전 표시
 // ───────── 브라우저 탭 아이콘 ─────────
 const DEFAULT_FAVICON = document.getElementById('favicon').getAttribute('href');
