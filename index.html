@@ -1186,6 +1186,12 @@
 </div></div>
 
 <!-- 에듀파인 확장 프로그램 설치 안내 -->
+<div class="modal-bg" id="extStaleModal"><div class="modal" style="max-width:520px">
+  <h3>화면을 한 번 새로 고쳐 주세요</h3>
+  <div style="font-size:15px;line-height:1.7">확장 프로그램은 설치되어 있습니다. 새 버전으로 바꾼 뒤라 <b>이 화면과 연결이 끊긴 상태</b>입니다. 새로 고치면 다시 연결됩니다.</div>
+  <div class="hint" id="extStaleMsg" style="margin-top:8px"></div>
+  <div class="actions"><button class="btn" onclick="$('extStaleModal').classList.remove('on')">닫기</button><button class="btn primary" onclick="extReload()">새로 고치기</button></div>
+</div></div>
 <div class="modal-bg" id="extModal"><div class="modal" style="max-width:640px">
   <h3>너펑 학교 업무 도우미를 설치하세요</h3>
   <div class="hint" style="font-size:14px;color:var(--ink-2)">이 PC의 크롬에 확장 프로그램이 없어서 에듀파인으로 바로 보내지 못했습니다. 한 번만 설치하면 다음부터는 버튼 한 번으로 품의등록 화면에 제목, 개요, 품목이 채워집니다. 저장과 결재는 직접 합니다. 같은 확장으로 나이스 연간시간표 입력도 할 수 있습니다.</div>
@@ -3193,6 +3199,11 @@ async function edufineSend(items, title, summary){
   if(got){ $('extModal').classList.remove('on'); toast(`확장 프로그램으로 보냈습니다 (품목 ${list.length}개). 에듀파인 품의등록 화면에서 확장 아이콘을 눌러 채우세요. 확장 프로그램을 새 버전으로 바꾸면 에듀파인까지 자동으로 들어갑니다.` + tail); return true; }
   // 확장 프로그램이 없다: 설치 방법을 띄운다 (자료는 복사해 두었으므로 설치 뒤 확장 창의 [클립보드에서 가져오기]로도 넣을 수 있다)
   edufineLast = { items, title, summary };
+  if(extInstalled()){   // 표시는 있는데 대답이 없다: 확장을 새 버전으로 바꾼 뒤 이 화면을 새로 고치지 않은 경우
+    $('extModal').classList.remove('on');
+    $('extStaleMsg').textContent = qkOn() ? '쓰던 품의는 그대로 남아 있습니다. 새로 고친 뒤 [에듀파인으로 보내기]를 다시 누르세요.' : '저장하지 않은 품의가 있으면 먼저 [닫기]를 누르고 저장한 뒤 새로 고치세요.';
+    $('extStaleModal').classList.add('on'); return false;
+  }
   $('extMsg').style.color = '';
   $('extMsg').textContent = copied ? `품의(품목 ${list.length}개)는 복사해 두었습니다.` + tail : '';
   $('extModal').classList.add('on');
@@ -3201,6 +3212,7 @@ async function edufineSend(items, title, summary){
 let edufineLast = null;
 /** 확장 프로그램이 이 화면에 연결되어 있는지 (설치 직후에는 화면을 새로 고쳐야 연결된다) */
 function extInstalled(){ return !!document.documentElement.getAttribute('data-nupung-edufine'); }
+function extReload(){ if(qkOn()){ qkSave(); location.href = qkLink(); if(location.href === qkLink()) location.reload(); } else location.reload(); }
 async function extRetry(){
   if(!edufineLast) return $('extModal').classList.remove('on');
   const ok = await edufineSend(edufineLast.items, edufineLast.title, edufineLast.summary);
@@ -4589,7 +4601,7 @@ function aiApply(){
 }
 document.addEventListener('paste', e => { if($('aiModal').classList.contains('on')) aiPaste(e); });
 
-const APP_VERSION = '2026-12-22';   // 빌드 날짜 (설치 안내 페이지가 이 값을 읽어 최신 버전을 표시)
+const APP_VERSION = '2026-12-24';   // 빌드 날짜 (설치 안내 페이지가 이 값을 읽어 최신 버전을 표시)
 document.querySelectorAll('.appver').forEach(e => { e.textContent = 'v' + APP_VERSION.replace(/-/g, '.'); });   // 화면에 버전 표시
 // ───────── 브라우저 탭 아이콘 ─────────
 const DEFAULT_FAVICON = document.getElementById('favicon').getAttribute('href');
