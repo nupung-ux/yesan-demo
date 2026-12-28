@@ -3245,7 +3245,8 @@ function attKey(box){ return box==='qkAtt' ? 'qk' : box==='cgAtt' ? (CG ? 'c:'+C
 function attNow(){ return attKey(qkOn() ? 'qkAtt' : $('sc-user').classList.contains('on') ? 'pAtt' : 'cgAtt'); }
 function attAdd(files, key){
   if(!key) return; const L = ATT[key] = ATT[key] || [];
-  for(const f of files){ if(!f || L.some(x => x.name===f.name && x.size===f.size)) continue;
+  for(const f of files){ if(!f) continue; const same = L.findIndex(x => x.name===f.name); if(same>=0) L.splice(same,1);   // 에듀파인은 이름이 같은 파일을 두 번 받지 않는다: 새 것으로 바꾼다
+   
     if(L.length>=10 || L.reduce((t,x)=>t+x.size,0)+f.size > ATT_MAX){ toast(`${f.name}: 함께 붙일 파일은 10개, 모두 합쳐 10MB까지입니다`, true); continue; }
     L.push(f); }
   attRender();
@@ -4720,7 +4721,7 @@ function aiApply(){
 }
 document.addEventListener('paste', e => { if($('aiModal').classList.contains('on')) aiPaste(e); });
 
-const APP_VERSION = '2026-12-28.2';   // 빌드 날짜 (설치 안내 페이지가 이 값을 읽어 최신 버전을 표시)
+const APP_VERSION = '2026-12-28.3';   // 빌드 날짜 (설치 안내 페이지가 이 값을 읽어 최신 버전을 표시)
 document.querySelectorAll('.appver').forEach(e => { e.textContent = 'v' + APP_VERSION.replace(/-/g, '.'); });   // 화면에 버전 표시
 // ───────── 브라우저 탭 아이콘 ─────────
 const DEFAULT_FAVICON = document.getElementById('favicon').getAttribute('href');
